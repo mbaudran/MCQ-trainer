@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an exam-prep page (TPM / IN017 style) from a JSON spec, after validating it.
+"""Build an exam-prep page from a JSON spec, after validating it.
 
 Usage: python3 build.py spec.json out.html   (build)
        python3 build.py spec.json              (check only, e.g. to audit an old spec)
@@ -7,7 +7,7 @@ Usage: python3 build.py spec.json out.html   (build)
 spec.json keys:
   title, course_tag ("IN0xx · Course name"), h1 ("Final exam prep: 20 MCQ + 2 open questions"),
   sub (one paragraph under the title), search_desc (one sentence describing the page),
-  search_hint (a course term, e.g. "encryption"), store (unique localStorage key, e.g. "teth_prep_v1"),
+  search_hint (a course term, e.g. "encryption"), store (unique localStorage key, e.g. "mkt_prep_v1"),
   sim_n (questions in the exam simulation), right (points per right answer), wrong (points subtracted
   per wrong answer, 0 = no penalty), outof (grade scale of the exam result: net points are rescaled as net / (sim_n*right) * outof;
   use sim_n*right to show raw points, or e.g. 10 for a grade out of 10),
@@ -59,8 +59,8 @@ def validate(spec):
         if k not in spec: errs.append(f"spec: missing '{k}'")
     if errs: return errs, warns, {}, {}
     if not re.fullmatch(r"[A-Za-z0-9_\-]+", spec["store"]): errs.append("store: use letters, digits, _ and - only")
-    if spec["store"] == "teth_prep_v1" and "technoethics" not in spec["title"].lower():
-        errs.append("store: 'teth_prep_v1' is the example's key; give this course its own")
+    if spec["store"] == "git_basics_example_v1" and "git basics" not in spec["title"].lower():
+        errs.append("store: 'git_basics_example_v1' is the example's key; give this course its own")
     if spec["sim_n"] > len(Q): errs.append(f"sim_n {spec['sim_n']} > number of questions {len(Q)}")
     if spec["outof"] <= 0: errs.append("outof must be > 0")
     for i, c in collections.Counter(q.get("id") for q in Q).items():
@@ -88,6 +88,8 @@ def validate(spec):
             warns.append(f"{tag}: correct option is much shorter than the distractors (reverse giveaway)")
         if any(re.search(r"\b(all|none|both) of (the )?(above|these)\b", x, re.I) for x in o):
             errs.append(f"{tag}: no 'all/none/both of the above' (options are shuffled)")
+        if any(x.count("`") >= 2 or "**" in x for x in [q["q"], *o]):
+            warns.append(f"{tag}: Markdown (`code`, **bold**) shows as literal characters; questions and options are plain text")
         if RECALL.search(q["q"]):
             recall += 1; warns.append(f"{tag}: slide-recall wording ('{RECALL.search(q['q']).group(0)}'); ask about the idea instead")
         key = q["q"].strip().lower()

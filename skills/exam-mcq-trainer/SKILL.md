@@ -23,7 +23,7 @@ description: Build a final-exam prep page (red-tab newspaper booklet; Quizzes & 
 2. **Find the sources.** Look in the course folder the user points to (ask if you don't know it) for `.pptx`, `.pdf`, `.docx`, `.html`, `.md`, and in files they attached. Decks are often still in `~/Downloads` (on macOS, search with `mdfind -name`). iCloud files can fail with "Resource deadlock avoided": skip them and tell the user.
    **If you don't have the material for every chosen topic, stop and tell the user.** Name the topics that are missing material, and ask them to drop everything for the subject into the chat or the course folder: slides, PDFs, notes, past exams, and the exam format or rules. Don't write questions from general knowledge to fill the gap: the page is only useful if it matches what their course teaches.
 3. **Extract the text with slide numbers** into the scratchpad. Use python-pptx for slides (shapes, grouped shapes, tables, notes) and `pdftotext -layout` for PDFs. Every question, answer and cheatsheet line must come from this text.
-4. **Write the spec** (`<Course>_MCQ_spec.json` in the course folder). The full format is in the `build.py` docstring, and `example_spec.json` is a complete Technoethics example.
+4. **Write the spec** (`<Course>_MCQ_spec.json` in the course folder). The full format is in the `build.py` docstring, and `example_spec.json` is a complete example (a Git basics course).
    - `questions`: about 4× the exam's MCQ count, spread by how much material each topic has (fewer for the joker).
    - `open`: 1–2 per topic, written like exam questions. Each has a prompt with (a)/(b)/(c), a model answer, and a `<p class="kbd">Marking guide…</p>` line.
    - `theory.sections`: one per topic, and it must contain everything the topic's questions ask (gold rule 3). Write the notes first, then the questions from the notes. The `key` must equal the topic key (the notes drawer opens it). Use `<div class="cols">` with two `<div>` columns. Use tables (add `class="stack"` for ones with 3+ columns), `.trap` boxes for exam traps, `.flow` chains (`<span>A</span><i>→</i><span>B</span>`) and `ul.tight` lists.
@@ -38,9 +38,9 @@ description: Build a final-exam prep page (red-tab newspaper booklet; Quizzes & 
 - 4 options, one correct. `a` is the 0-based index; options are shuffled at runtime.
 - **Test concepts, not memory of the slides.** The exam is about understanding. Don't write "according to the course", "in the slides" or "what does the course call…", and don't ask about comparison-table cells, class activities or principle→benefit lists. Ask about the idea itself, or give a scenario to apply it to. The source still goes in `s`.
 - **Options of similar length and grammar,** within about ±25% of each other. The correct one must not be the longest or most detailed. If the builder flags this, fix it by shortening the correct option or giving the distractors equal detail. Don't overcorrect so that the correct option is always the shortest: that gives answers away too.
-- Distractors are real concepts from the same course (authentication vs authorization, pseudonymisation vs anonymisation), never joke options.
+- Distractors are real concepts from the same course (fetch vs pull, merge vs rebase), never joke options.
 - No "all/none of the above".
 - Mix question types: definitions, "which example is…", short scenarios ("A company…, which measure…?"), "which is NOT…", paired-concept distinctions, and numbers and names from course cases.
 - `e`: 1–2 plain sentences on why it's right (and why the tempting distractor is wrong). `s`: the exact source, e.g. `Deck 5, slide 29`. The page shows it in brackets after the explanation.
-- Topic keys are short (`pers`, `anon`, `sec`, `threats`); ids go in blocks per topic (101…, 201…).
-- The `store` key is unique per course (e.g. `teth_prep_v1`), so saved progress doesn't mix between courses. Saved mistakes are keyed by question `id`, so never reuse or renumber ids when you update a spec: add new ones instead.
+- Topic keys are short (`commit`, `branch`, `remote`, `conflict`); ids go in blocks per topic (101…, 201…).
+- The `store` key is unique per course (e.g. `mkt_prep_v1`), so saved progress doesn't mix between courses. Saved mistakes are keyed by question `id`, so never reuse or renumber ids when you update a spec: add new ones instead.
