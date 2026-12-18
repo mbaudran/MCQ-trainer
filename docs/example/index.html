@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git basics final exam prep</title>
+<meta name="claude:search" content="Example exam-prep page for a Git basics course: multiple-choice practice with topic filters, a 12-question exam simulation, a review-my-mistakes mode, open questions with model answers, and a theory cheatsheet on commits, branches, remotes and merge conflicts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: a revision booklet, dense but calm
+   IDEA a newspaper-style exam booklet: red tab, ruled panels, one question card at a time
+   PICTURE the live question card with its answer options and score strip
+   COLOUR white / ink #121212, red #e3120b accent, slate #2e6f8e, pale panels #e3ecf0; night #10191e
+   TYPE Source Serif 4 600 display + Inter text
+   LAYOUT laptop: card left, score + topics right; phone: title, card, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#55606a,#9fb0bb);--red:light-dark(#e3120b,#ff5a4e);--sl:light-dark(#2e6f8e,#7fb8d4);--pan:light-dark(#e3ecf0,#1a2a33);--rule:light-dark(#cdd8de,#2c3e48);--ok:light-dark(#1d7a46,#5fd08f);--okb:light-dark(#e2f4ea,#143425);--bad:light-dark(#b3150e,#ff7b70);--badb:light-dark(#fde7e5,#3a1a18);--card:light-dark(#ffffff,#13212a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}
+h3{font-size:20px;margin:18px 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--rule);padding:18px 0 0}
+.tab-red{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:10px}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.count{font-family:"Source Serif 4",serif;font-size:22px;white-space:nowrap}
+.count b{color:var(--red)}
+nav.tabs{display:flex;gap:4px;margin-top:16px}
+nav.tabs a{padding:12px 18px;min-height:44px;text-decoration:none;color:var(--mut);font-weight:600;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0}
+nav.tabs a[aria-selected=true]{color:var(--ink);background:var(--pan);border-color:var(--rule)}
+nav.tabs a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.view{display:none;padding:24px 0 64px}
+.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--pan);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--rule);background:var(--card);font-weight:600}
+.btn:hover{border-color:var(--sl)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qcard{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--red);border-radius:8px;padding:clamp(16px,3vw,28px);min-height:420px}
+.qmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mut);font-size:14px;margin-bottom:10px}
+.chip{display:inline-block;background:var(--pan);color:var(--sl);font-weight:600;font-size:13px;padding:3px 9px;border-radius:99px}
+.qtext{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-size:16px}
+.opt:hover:not([disabled]){border-color:var(--sl)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pan);font-weight:700;font-size:14px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt.pick{border-color:var(--sl);box-shadow:inset 0 0 0 1px var(--sl)}
+.opt[disabled]{cursor:default}
+.expl{margin-top:16px;padding:12px 14px;border-left:4px solid var(--sl);background:var(--pan);border-radius:0 6px 6px 0;font-size:15px}
+.qnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:18px}
+.bar{height:8px;background:var(--pan);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);width:0}
+.score{font-family:"Source Serif 4",serif;font-size:clamp(40px,6vw,60px);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:13px;color:var(--mut)}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.topics button{min-height:36px;padding:6px 10px;border-radius:99px;border:1px solid var(--rule);background:var(--card);font-size:14px}
+.topics button.on{background:var(--sl);border-color:var(--sl);color:#fff}
+.tbars{display:grid;gap:6px;margin-top:10px;font-size:14px}
+.tbars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:8px;align-items:center}
+.tbars .t{height:8px;background:var(--card);border-radius:99px;overflow:hidden}
+.tbars .t i{display:block;height:100%;background:var(--sl)}
+.tbars .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.result{text-align:center;padding:20px 0}
+.rev{text-align:left;margin-top:18px;display:grid;gap:10px}
+.rev div{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:15px}
+.rev .w{border-left:4px solid var(--bad)}
+.rev .s{border-left:4px solid var(--mut)}
+.prac{margin-top:40px;border-top:3px solid var(--ink);padding-top:20px}
+.prac>p{max-width:70ch;color:var(--mut)}
+details.ex{border:1px solid var(--rule);border-radius:8px;margin:12px 0;background:var(--card)}
+details.ex>summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline;min-height:44px}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary::before{content:"+";color:var(--red);font-weight:700;width:1em;flex:none}
+details.ex[open]>summary::before{content:"\2212"}
+details.ex>summary small{color:var(--mut);font-weight:500;margin-left:auto;white-space:nowrap}
+.exb{padding:0 16px 16px}
+.sol{margin-top:12px}
+.sol>summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:var(--sl);color:#fff;font-weight:600;cursor:pointer;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol[open]>summary{background:var(--ink);color:var(--bg)}
+.solb{margin-top:10px;padding:12px 14px;background:var(--pan);border-radius:6px}
+pre,.scroll{overflow-x:auto}
+pre{background:var(--pan);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--pan);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan);font-weight:600}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.secnav a{flex:none;padding:8px 12px;border-radius:99px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:14px;min-height:40px;display:flex;align-items:center}
+.secnav a:hover{border-color:var(--sl)}
+@media(min-width:900px){.secnav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.scope{background:var(--pan);border-left:6px solid var(--red);padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:24px}
+.scope ul{margin:6px 0 0;padding-left:20px}
+section.th{padding:22px 0;border-bottom:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.trap{border:1px solid var(--red);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:15px}
+.trap b{color:var(--red)}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-weight:600;font-size:14px}
+.flow i{color:var(--red);font-style:normal;font-weight:700}
+.kbd{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);flex:none;max-width:40%}.qcard{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.qcard{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* notes drawer: look the answer up without leaving the question */
+.ndr{position:fixed;top:0;right:0;bottom:0;width:min(580px,46vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(0,0,0,.14);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .22s ease-out;visibility:hidden}
+.ndr.open{transform:none;visibility:visible}
+body.ndr-on{padding-right:min(580px,46vw)}
+@media(max-width:900px){.ndr{width:100%;top:auto;height:88vh;border-left:0;border-top:6px solid var(--sl);border-radius:14px 14px 0 0;transform:translateY(105%)}body.ndr-on{padding-right:0;overflow:hidden}}
+.ndr-h{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--pan);display:grid;gap:8px}
+.ndr-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ndr-top b{font-family:"Source Serif 4",serif;font-size:19px}
+.ndr-q{font-size:14px;color:var(--ink);border-left:3px solid var(--red);padding:2px 0 2px 10px;max-height:4.6em;overflow:auto}
+.ndr-row{display:flex;gap:6px;flex-wrap:wrap}
+.ndr-row select,.ndr-row input{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+.ndr-row select{flex:1 1 150px}
+.ndr-row input{flex:3 1 180px}
+.ndr-row .btn{min-height:40px;padding:6px 12px}
+.ndr-kw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.ndr-kw button{min-height:32px;padding:4px 10px;border-radius:99px;border:1px solid var(--rule);background:var(--card);font-size:13px}
+.ndr-kw button:hover{border-color:var(--sl)}
+.ndr-b{flex:1;overflow:auto;padding:4px 16px 40px;overscroll-behavior:contain}
+.ndr-b section.th{padding:12px 0}
+.ndr-b .cols{grid-template-columns:minmax(0,1fr)}
+.ndr-n{font-size:13px;color:var(--mut);min-width:5.5em;align-self:center;text-align:right}
+mark{background:#ffe58a;color:#121212;border-radius:2px;padding:0 1px}
+mark.cur{background:#ff9f43;outline:2px solid #e3120b}
+.nbtn{display:inline-flex;align-items:center;gap:8px}
+.nbtn svg{width:18px;height:18px;flex:none}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:99px!important}
+body.ndr-on .fab{display:none}
+.looked{display:inline-block;margin-top:8px;font-size:13px;color:var(--sl);font-weight:600}
+#side.examing{display:none}
+.grid:has(#side.examing){grid-template-columns:minmax(0,1fr);max-width:900px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <span class="tab-red">Example course · Git basics</span>
+  <div class="hrow">
+   <div>
+    <h1>Final exam prep: 12 MCQ + 2 open questions</h1>
+    <p class="sub">An example built with the MCQ trainer skill: three topics plus a joker on Git basics, with practice, an exam simulation, open questions and a cheatsheet.</p>
+   </div>
+   <div class="count" id="count"><b>34</b> questions · 4 open questions</div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <a href="#practice" id="t-practice" role="tab" aria-selected="true">Quizzes &amp; open questions</a>
+   <a href="#theory" id="t-theory" role="tab" aria-selected="false">Theory cheatsheet</a>
+  </nav>
+ </div>
+</header>
+
+
+<main class="wrap">
+<!-- ===================== PRACTICE ===================== -->
+<div class="view on" id="v-practice">
+ <div class="modes" id="modes">
+  <button class="btn on" data-m="practice">Practice (instant feedback)</button>
+  <button class="btn" data-m="exam">Exam simulation · 12 questions</button>
+  <button class="btn" data-m="missed">Review my mistakes</button>
+ </div>
+ <div class="grid">
+  <div>
+   <div class="bar"><i id="pbar"></i></div>
+   <div class="qcard" id="qcard"></div>
+  </div>
+  <aside class="panel" id="side">
+   <div class="scorehead" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+    <h3 style="margin:0">Your score</h3><span class="kbd">keys 1–4 · Enter = next</span>
+   </div>
+   <div class="score" id="sc">0.0</div>
+   <div class="note" id="scnote"></div>
+   <div class="stats"><div><b id="sOk">0</b><span id="lOk">right</span></div><div><b id="sBad">0</b><span id="lBad">wrong</span></div><div><b id="sLeft">0</b><span id="lLeft">left</span></div></div>
+   <h3>Topics</h3>
+   <div class="topics" id="topics"></div>
+   <h3>Accuracy by topic (all time)</h3>
+   <div class="tbars" id="tbars"></div>
+   <button class="btn" id="reset" style="margin-top:12px">Reset saved progress</button>
+   <p class="note">Exam: 12 MCQ, +1 right, −0.25 wrong, 0 blank; the grade is shown out of 10 (net points ÷ 12 × 10). Pass = 5/10 = 6 net points: for example 7 right and 4 wrong, or 6 right and the rest blank.</p>
+  </aside>
+ </div>
+
+ <section class="prac" id="practical">
+  <h2>Open-question bank</h2>
+  <p>The exam has 2 open questions. Answer on paper first, then open the model answer and mark yourself with the guide. Name the commands you'd run, and say why.</p>
+  <div id="exlist"></div>
+ </section>
+</div>
+
+<!-- ===================== THEORY ===================== -->
+<div class="view" id="v-theory">
+ <nav class="secnav scroll" aria-label="Sections">
+  <a href="#s-commit">Commits &amp; staging</a><a href="#s-branch">Branches &amp; merging</a><a href="#s-remote">Remotes &amp; GitHub</a><a href="#s-conflict">Merge conflicts (joker)</a>
+ </nav>
+
+ <div class="scope">
+  <b>Exam format &amp; topics</b>
+  <ul>
+   <li><b>12 multiple-choice questions</b> (+1 right, −0.25 wrong, 0 blank; grade out of 10) and <b>2 open questions</b>.</li>
+   <li><b>Topic 1 · Commits &amp; staging</b>: Notes §1.</li>
+   <li><b>Topic 2 · Branches &amp; merging</b>: Notes §2.</li>
+   <li><b>Topic 3 · Remotes &amp; GitHub</b>: Notes §3.</li>
+   <li><b>Joker · Merge conflicts</b>: Notes §4.</li>
+  </ul>
+ </div>
+
+ <section class="th" id="s-commit">
+  <h2>1 · Commits &amp; staging</h2>
+  <div class="cols">
+   <div>
+    <p><b>Three places:</b> the <b>working folder</b> (your files), the <b>staging area</b> (what goes in the next commit) and the <b>repository</b> (the history of commits).</p>
+    <div class="flow"><span>Edit</span><i>→</i><span>git add</span><i>→</i><span>Staging area</span><i>→</i><span>git commit</span><i>→</i><span>History</span></div>
+    <p><b>Commit:</b> a saved snapshot of the staged files, with a message, an author and a date. Each commit has a <b>hash</b>: a unique ID computed from the commit's content (e.g. <code>d74eb3f</code>).</p>
+    <p><b>Stage only what belongs together.</b> Edited three files but want two in this commit? Stage only those two files, then commit. The third stays modified for later.</p>
+    <table class="stack"><thead><tr><th>Command</th><th>What it shows or does</th></tr></thead><tbody>
+     <tr><td><code>git add &lt;file&gt;</code></td><td>Puts a change in the staging area for the next commit</td></tr>
+     <tr><td><code>git commit -m "…"</code></td><td>Saves the staged snapshot to the history</td></tr>
+     <tr><td><code>git status</code></td><td>Which files are modified, staged or untracked</td></tr>
+     <tr><td><code>git diff</code></td><td>The changed lines that aren't staged yet</td></tr>
+     <tr><td><code>git log</code></td><td>The commits in the current branch's history</td></tr>
+    </tbody></table>
+   </div>
+   <div>
+    <p><b>Good commit messages</b> say what changed and why, in the imperative: <code>fix: stop the login form accepting empty passwords</code>. Avoid vague ones like "Update", "changes", "WIP" or "final version".</p>
+    <p><b>Staged a file by mistake?</b> Unstage it with <code>git restore --staged &lt;file&gt;</code>: your edits stay in the working folder.</p>
+    <div class="trap"><b>Trap:</b> <code>git rm</code> deletes the file, <code>git checkout -- &lt;file&gt;</code> discards your edits, and <code>git reset --hard</code> throws away all uncommitted work. None of them just unstages.</div>
+    <p><b><code>.gitignore</code>:</b> lists files Git should never track, like secrets (<code>.env</code>), dependencies (<code>node_modules/</code>) and build output.</p>
+    <p><b>Commit vs push:</b> a commit is saved <b>locally</b> only. Nothing reaches the remote until you push.</p>
+   </div>
+  </div>
+ </section>
+ <section class="th" id="s-branch">
+  <h2>2 · Branches &amp; merging</h2>
+  <div class="cols">
+   <div>
+    <p><b>Branch:</b> a movable pointer to a commit on a line of work. Making a branch is cheap: it doesn't copy files.</p>
+    <p><b>HEAD:</b> points to the commit or branch you currently have checked out.</p>
+    <p><b>Try risky ideas on a branch:</b> create a new branch and commit the idea there. <code>main</code> stays untouched.</p>
+    <table class="stack"><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody>
+     <tr><td><code>git switch -c login</code></td><td>Creates the branch <code>login</code> and switches to it</td></tr>
+     <tr><td><code>git switch main</code></td><td>Switches back to <code>main</code></td></tr>
+     <tr><td><code>git merge login</code></td><td>Brings the commits of <code>login</code> into the current branch</td></tr>
+     <tr><td><code>git branch -d login</code></td><td>Deletes the branch if it's already merged (<code>-D</code> forces it)</td></tr>
+    </tbody></table>
+   </div>
+   <div>
+    <table class="stack"><thead><tr><th></th><th>Fast-forward merge</th><th>Merge commit</th></tr></thead><tbody>
+     <tr><td>When</td><td>Only one branch has new commits</td><td>Both branches have new commits since they split</td></tr>
+     <tr><td>What happens</td><td>Moves the branch pointer ahead; no merge commit needed</td><td>A new commit with two parents joins the diverged branches</td></tr>
+    </tbody></table>
+    <p><b>Rebase:</b> replays your commits on top of another branch, so history looks like a straight line. It <b>rewrites</b> those commits (new hashes).</p>
+    <div class="trap"><b>Trap:</b> don't rebase commits you've already pushed to a shared branch. It rewrites history others may have already pulled.</div>
+   </div>
+  </div>
+ </section>
+ <section class="th" id="s-remote">
+  <h2>3 · Remotes &amp; GitHub</h2>
+  <div class="cols">
+   <div>
+    <p><b>Remote:</b> another copy of the repository, usually on GitHub. <b><code>origin</code></b> is the default name for the remote you cloned from.</p>
+    <table class="stack"><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody>
+     <tr><td><code>git fetch</code></td><td>Downloads new remote commits without merging them</td></tr>
+     <tr><td><code>git pull</code></td><td><code>git fetch</code> followed by a merge (or rebase)</td></tr>
+     <tr><td><code>git push</code></td><td>Uploads your local commits to the remote branch</td></tr>
+     <tr><td><code>git push -u origin main</code></td><td>Pushes and sets <code>origin/main</code> as the branch's upstream, so later a plain <code>git push</code> knows where to go</td></tr>
+    </tbody></table>
+    <p><b>"Ahead of 'origin/main' by 2 commits"</b>: you have 2 local commits that aren't pushed yet. <b>"Behind"</b>: the remote has commits you haven't pulled yet.</p>
+   </div>
+   <div>
+    <p><b>Push rejected</b> ("the remote contains work that you do not have locally"): pull the new commits, fix any conflicts, push again.</p>
+    <div class="trap"><b>Trap:</b> a force-push (<code>git push --force</code>) makes the remote match your branch, overwriting commits that others pushed. Never use it to "fix" a rejected push on a shared branch.</div>
+    <p><b>Pull request (PR):</b> a request to review and merge one branch into another, on GitHub.</p>
+    <p><b>Fork:</b> your own copy of someone's repository on GitHub. You push to your fork, then open a pull request to theirs.</p>
+   </div>
+  </div>
+ </section>
+ <section class="th" id="s-conflict">
+  <h2>4 · Merge conflicts (joker)</h2>
+  <div class="cols">
+   <div>
+    <p><b>Conflict:</b> both branches changed the same lines differently, so Git can't choose. If the branches changed <b>different files</b> (or different parts of a file), Git merges them automatically, with no conflict.</p>
+    <p><b>Conflict markers</b> mark the two conflicting versions to choose from:</p>
+    <pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+your version
+=======
+their version
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</pre>
+   </div>
+   <div>
+    <p><b>Resolving:</b></p>
+    <div class="flow"><span>Edit the file</span><i>→</i><span>Remove the markers</span><i>→</i><span>git add</span><i>→</i><span>git commit</span></div>
+    <p>After editing, stage the file, then commit to finish the merge. Want to give up? <code>git merge --abort</code> goes back to before the merge started.</p>
+    <p><b>Fewer conflicts:</b> pull often and keep branches small and short-lived.</p>
+    <p><b><code>git stash</code>:</b> saves uncommitted changes aside so you can reapply them later (<code>git stash pop</code>), e.g. before pulling.</p>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+
+<aside class="ndr" id="ndr" aria-label="Notes" aria-hidden="true">
+ <div class="ndr-h">
+  <div class="ndr-top"><b>Find it in the notes</b><button class="btn" id="ndrX" aria-label="Close notes">Close ✕</button></div>
+  <div class="ndr-q" id="ndrQ"></div>
+  <div class="ndr-row">
+   <select id="ndrT" aria-label="Notes section"></select>
+   <input id="ndrS" type="search" placeholder="Search a word, e.g. rebase" aria-label="Search the notes">
+   <button class="btn" id="ndrN" aria-label="Next match">Next ↓</button>
+   <span class="ndr-n" id="ndrC"></span>
+  </div>
+  <div class="ndr-kw" id="ndrK"></div>
+ </div>
+ <div class="ndr-b" id="ndrB"></div>
+</aside>
+<button class="btn pri fab nbtn" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span id="fabL">Notes</span></button>
+
+<script>
+{
+const TOP={"commit": "Commits & staging", "branch": "Branches & merging", "remote": "Remotes & GitHub", "conflict": "Merge conflicts (joker)"};
+const RIGHT=1,WRONG=0.25,OUTOF=10,SIM_N=12;
+const SCORE_TXT=`Net points: +${RIGHT} per right answer${WRONG?`, −${WRONG} per wrong one`:", 0 per wrong one (no penalty)"}, 0 per blank.`;
+// [topic, question, [options], correctIndex, explanation, id]
+const Q=[
+  ["commit", "What does git add do?", ["Saves a snapshot of the project in the repository history", "Puts a change in the staging area for the next commit", "Uploads your local commits to the remote repository", "Creates a new file and starts tracking all its history"], 1, "git add stages a change; git commit is what saves the snapshot to history. (Notes §1)", 101],
+  ["commit", "A teammate asks for the hash of your last commit. What is it?", ["The number of commits on the current branch", "The name of the branch the commit was made on", "A unique ID computed from the commit's content", "A password that protects the commit from edits"], 2, "Every commit has a unique hash computed from its content, like d74eb3f. (Notes §1)", 102],
+  ["commit", "You edited three files but only want two of them in the next commit. What should you do?", ["Stage only those two files, then commit", "Commit all three, then delete the third file", "Push the two files first, then commit them", "Create a new branch for each of the files"], 0, "The staging area exists for this: stage only what belongs in the commit. (Notes §1)", 103],
+  ["commit", "Which command lists the commits in the current branch's history?", ["git status", "git diff", "git stash", "git log"], 3, "git log shows the history; git status shows file states and git diff shows changed lines. (Notes §1)", 104],
+  ["commit", "What does git status tell you?", ["Which branches your teammates are working on", "Which files are modified, staged or untracked", "Which lines changed in the last pushed commit", "Which commits are on GitHub but not on your machine"], 1, "git status reports the state of your files: modified, staged or untracked. (Notes §1)", 105],
+  ["commit", "Which commit message follows good practice?", ["changes to the login form and to several other files", "WIP: trying something, will clean this up later", "fix: stop the login form accepting empty passwords", "final version of login (really final this time)"], 2, "A good message says what changed and why, in the imperative. The others are vague. (Notes §1)", 106],
+  ["commit", "What is a commit?", ["A copy of the project uploaded to the remote server", "A list of the files that Git has been told to ignore", "A pointer that names the branch you're working on", "A saved snapshot of the staged files, with a message"], 3, "A commit is a snapshot of what was staged. It stays local until you push. (Notes §1)", 107],
+  ["commit", "You staged a file by mistake. How do you unstage it but keep your edits?", ["Unstage it with git restore --staged", "Delete it with git rm, then add it again", "Run git reset --hard to undo the staging", "Discard it with git checkout -- file"], 0, "git restore --staged only unstages. git rm deletes the file, and the other two throw your edits away. (Notes §1)", 108],
+  ["commit", "What is the .gitignore file for?", ["Listing commits that should be hidden from the log", "Listing files Git should never track, like secrets", "Listing users who are not allowed to push changes", "Listing branches that should be deleted after merge"], 1, ".gitignore keeps files like .env and node_modules/ out of the repository. (Notes §1)", 109],
+  ["branch", "What is a branch in Git?", ["A full copy of the repository in another folder", "A backup of the project stored on the remote", "A movable pointer to a commit on a line of work", "A list of files that changed since the last push"], 2, "A branch is just a pointer to a commit, which is why creating one is cheap: no files are copied. (Notes §2)", 201],
+  ["branch", "What does HEAD point to?", ["The commit or branch you currently have checked out", "The very first commit in the repository's history", "The newest commit on the remote's default branch", "The commit that was most recently pushed to GitHub"], 0, "HEAD is 'where you are now': the branch or commit you have checked out. (Notes §2)", 202],
+  ["branch", "Which command creates a branch called login and switches to it?", ["git branch -d login", "git switch -c login", "git merge login", "git push -u login"], 1, "git switch -c creates and switches in one step. git branch -d would delete it. (Notes §2)", 203],
+  ["branch", "You want to try a risky idea without touching main. What's the usual approach?", ["Commit the idea to main and revert it if it fails", "Clone the repo again into a second folder first", "Stage the idea but never commit it to any branch", "Create a new branch and commit the idea there"], 3, "Branches are cheap and isolate the experiment; main stays untouched. (Notes §2)", 204],
+  ["branch", "What does a fast-forward merge do?", ["Moves the branch pointer ahead; no merge commit needed", "Creates a new merge commit joining two diverged branches", "Rewrites the feature commits on top of main's tip", "Deletes the feature branch once it has been merged"], 0, "When only one branch has new commits, Git just moves the pointer forward. (Notes §2)", 205],
+  ["branch", "When does Git create a merge commit?", ["Every time you merge, even if one branch is behind", "When both branches have new commits since they split", "Only when the merge runs into at least one real conflict", "Only when you merge a branch into main or master"], 1, "A merge commit joins two diverged histories. If only one side moved, it's a fast-forward. (Notes §2)", 206],
+  ["branch", "Which statement about rebasing is true?", ["It joins the two branches with a single merge commit", "It deletes commits that were already pushed", "It replays your commits on top of another branch", "It renames a branch on both local and remote"], 2, "Rebase replays your commits on a new base, giving them new hashes. Joining with a merge commit is merging. (Notes §2)", 207],
+  ["branch", "Why shouldn't you rebase commits you've already pushed to a shared branch?", ["It deletes the remote branch for every single teammate", "It's slower than merging on large repositories", "Git refuses to rebase any commit after a push", "It rewrites history others may have already pulled"], 3, "Rebasing creates new commits; teammates who pulled the old ones end up with diverged histories. (Notes §2)", 208],
+  ["branch", "What does git branch -d feature do?", ["Deletes the feature branch if it's already merged", "Deletes every commit that was ever made on that branch", "Downloads the feature branch from the remote", "Shows the difference between feature and main"], 0, "-d refuses to delete an unmerged branch; -D forces it. (Notes §2)", 209],
+  ["remote", "What is origin?", ["The first commit ever made in the repository", "The default name for the remote you cloned from", "The branch every new branch is created from", "The hidden folder where Git stores its own database"], 1, "origin is just the default name Git gives the remote you cloned from. (Notes §3)", 301],
+  ["remote", "What does git fetch do?", ["Downloads new remote commits and merges them in", "Uploads your local commits to the remote branch", "Downloads new remote commits without merging them", "Copies the whole remote repository to a new folder"], 2, "fetch only downloads; pull = fetch + merge. (Notes §3)", 302],
+  ["remote", "git pull is the same as…", ["git clone followed by git checkout main", "git push followed by git fetch --all", "git commit followed by git push origin", "git fetch followed by a merge (or rebase)"], 3, "pull fetches the remote commits, then merges (or rebases) them into your branch. (Notes §3)", 303],
+  ["remote", "Your push is rejected because the remote contains work you don't have locally. What's the safe fix?", ["Pull the new commits, fix any conflicts, push again", "Force-push so the remote matches your own branch", "Delete the remote branch and push it again", "Clone the repository again and copy all your files in"], 0, "Integrate the remote work first. A force-push would erase your teammates' commits. (Notes §3)", 304],
+  ["remote", "What does -u do in git push -u origin main?", ["Updates every branch on the remote at once", "Sets origin/main as the branch's upstream", "Undoes the last push if something goes wrong", "Uploads only files that are untracked"], 1, "-u links your branch to origin/main, so a plain git push or git pull knows where to go. (Notes §3)", 305],
+  ["remote", "Git says \"your branch is ahead of 'origin/main' by 2 commits\". What does it mean?", ["The remote has 2 new commits you haven't pulled yet", "2 files are modified but not committed yet", "You have 2 local commits that aren't pushed yet", "Your branch was created 2 commits after main"], 2, "Ahead = local commits not pushed yet. Behind would mean remote commits you haven't pulled. (Notes §3)", 306],
+  ["remote", "What does a force-push risk?", ["Pushing files that are listed in .gitignore", "Creating a second copy of the remote repository", "Merging every branch on the remote into main", "Overwriting commits that others pushed to the remote"], 3, "--force makes the remote match your branch, so commits only on the remote are lost. (Notes §3)", 307],
+  ["remote", "What is a pull request?", ["A command that downloads the newest commits from GitHub", "A request to review and merge one branch into another", "A request for write access to someone's repository", "A copy of someone's repository under your account"], 1, "A PR asks for review before merging a branch. Downloading commits is git pull; a copy under your account is a fork. (Notes §3)", 308],
+  ["remote", "What is a fork?", ["A branch that has been merged and then deleted", "A commit that has two parents after a merge", "Your own copy of someone's repository on GitHub", "A request to merge your branch into theirs"], 2, "A fork is your own copy on GitHub; you open a pull request from it to the original. (Notes §3)", 309],
+  ["conflict", "When does a merge conflict happen?", ["Both branches changed the same lines differently", "Both branches added new files with different names", "One branch has more commits than the other one", "The remote has commits that you haven't fetched"], 0, "Git only stops when it can't choose between two different changes to the same lines. (Notes §4)", 401],
+  ["conflict", "What do the <<<<<<<, ======= and >>>>>>> lines in a file mean?", ["They show which new lines were added since the last push", "They mark the two conflicting versions to choose from", "They mark code that Git has commented out for you", "They show the lines that git blame can't explain"], 1, "They're conflict markers: your version above =======, theirs below. Remove them when you resolve. (Notes §4)", 402],
+  ["conflict", "You edited a conflicted file to keep the right code. What's next?", ["Push the file straight away to finish the merge", "Run git merge again from the start to finish it", "Delete the branch you were merging, then commit", "Stage the file, then commit to finish the merge"], 3, "Staging tells Git the conflict is resolved; the commit completes the merge. (Notes §4)", 403],
+  ["conflict", "You're in the middle of a messy merge and want to go back to before it started. Which command?", ["git commit --amend", "git merge --abort", "git push --force", "git branch -D main"], 1, "git merge --abort restores the state from before the merge began. (Notes §4)", 404],
+  ["conflict", "Which habit makes conflicts less likely?", ["Work on one long branch and merge it once a month", "Always force-push so the remote matches all your work", "Pull often and keep branches small and short-lived", "Never pull while a branch still has open changes"], 2, "Small, short-lived branches drift less from main, so there's less to collide. (Notes §4)", 405],
+  ["conflict", "Two teammates edited different files on their branches. What happens when both merge into main?", ["Git reports a conflict for every changed file", "The second merge is rejected until it's rebased", "Git keeps only the files from the latest merge", "Git merges them automatically, with no conflict"], 3, "Changes to different files (or different parts of a file) merge automatically. (Notes §4)", 406],
+  ["conflict", "What does git stash do?", ["Saves uncommitted changes aside so you can reapply them", "Deletes all of the uncommitted changes in the working folder", "Saves a commit to the remote without merging it", "Hides a branch from git branch and git log output"], 0, "stash shelves your uncommitted work; git stash pop brings it back. (Notes §4)", 407]
+];
+
+const LS='git_basics_example_v1';
+let store={};try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){store={}}
+store.mid=store.mid||{};store.stat=store.stat||{};delete store.miss;
+const K=i=>Q[i][5]; // saved mistakes are keyed by question id, so rebuilding with new/reordered questions keeps them right
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+
+let mode='practice',topicSel=new Set(Object.keys(TOP)),deck=[],pos=0,answers={},finished=false,lookedUp={},tabPos={practice:0,theory:0},curTab='practice';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function build(){lookedUp={};
+  let ids=Q.map((q,i)=>i);
+  if(mode==='exam'){ids=shuffle(ids).slice(0,SIM_N)}
+  else if(mode==='missed'){ids=ids.filter(i=>store.mid[K(i)]);ids=shuffle(ids)}
+  else{ids=shuffle(ids.filter(i=>topicSel.has(Q[i][0])))}
+  deck=ids.map(i=>({i,order:shuffle([0,1,2,3])}));
+  pos=0;answers={};finished=false;render();
+}
+function score(){let ok=0,bad=0;for(const k in answers){if(answers[k].ok)ok++;else bad++}return{ok,bad,net:ok*RIGHT-bad*WRONG}}
+function updSide(){if(typeof updFab==='function')updFab();
+  const s=score(),answered=Object.keys(answers).length,hide=mode==='exam'&&!finished;
+  $('#side').classList.toggle('examing',hide);
+  if(hide){
+    $('#sc').textContent=answered+' / '+deck.length;
+    $('#sOk').textContent=answered;$('#lOk').textContent='answered';
+    $('#sBad').textContent=deck.length-answered;$('#lBad').textContent='unanswered';
+    $('#sLeft').textContent=deck.length?pos+1:0;$('#lLeft').textContent='current';
+    $('#scnote').textContent='Exam in progress: your score appears when you press "Finish & grade".';
+  }else{
+    $('#sc').textContent=(mode==='exam'?s.net*OUTOF/(SIM_N*RIGHT):s.net).toFixed(2);
+    $('#sOk').textContent=s.ok;$('#lOk').textContent='right';
+    $('#sBad').textContent=s.bad;$('#lBad').textContent='wrong';
+    $('#sLeft').textContent=Math.max(0,deck.length-answered);$('#lLeft').textContent=mode==='exam'?'blank':'left';
+    $('#scnote').textContent=mode==='exam'?`Exam graded: MCQ score out of ${OUTOF}.`:SCORE_TXT;
+  }
+  $('#pbar').style.width=(deck.length?Math.round(100*Math.min(pos+1,deck.length)/deck.length):0)+'%';
+  $('#tbars').innerHTML=Object.keys(TOP).map(t=>{const st=store.stat[t]||{a:0,c:0};const p=st.a?Math.round(100*st.c/st.a):0;return `<div class="r"><span>${esc(TOP[t])}</span><span class="t"><i style="width:${p}%"></i></span><span class="n">${st.a?p+'%':'–'}</span></div>`}).join('');
+}
+function render(){
+  const card=$('#qcard');
+  if(!deck.length){card.innerHTML=`<p class="qtext">${mode==='missed'?'No mistakes saved yet.':'No questions match these topics.'}</p><p>${mode==='missed'?'Answer questions in Practice mode first; the ones you get wrong will collect here.':'Select at least one topic on the right.'}</p>`;updSide();return}
+  if(finished){renderResult();return}
+  const d=deck[pos],q=Q[d.i],a=answers[pos];
+  const reveal=a&&mode!=='exam';
+  const opts=d.order.map((oi,k)=>{
+    let cls='opt';
+    if(a){if(mode==='exam'){if(a.pick===oi)cls+=' pick'}else{if(oi===q[3])cls+=' ok';else if(a.pick===oi)cls+=' bad'}}
+    return `<button class="${cls}" data-o="${oi}" ${reveal?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(q[2][oi])}</span></button>`}).join('');
+  card.innerHTML=`<div class="qmeta"><span class="chip">${esc(TOP[q[0]])}</span><span>Question ${pos+1} of ${deck.length}</span></div>
+  <p class="qtext">${esc(q[1])}</p><div class="opts">${opts}</div>
+  ${mode==='exam'||!a?`<p class="kbd" style="margin:12px 0 0">Not sure? Don't guess: <button class="btn nbtn" id="notes" style="margin-left:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Look it up in the notes</button> <span class="kbd">(key N)</span></p>`:''}
+  ${reveal?`<div class="expl"><b>${a.ok?'Correct.':'Not quite.'}</b> ${esc(q[4])}${a.looked?`<br><span class="looked">You found this one in the notes. It's saved to "Review my mistakes" so you can answer it later from memory.</span>`:''}<div style="margin-top:10px"><button class="btn nbtn" id="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Read more in the notes</button></div></div>`:''}
+  <div class="qnav"><button class="btn" id="prev" ${pos===0?'disabled':''}>← Previous</button>
+  ${mode==='exam'?`<button class="btn" id="skip">Leave blank</button>`:''}
+  ${pos<deck.length-1?`<button class="btn pri" id="next">Next →</button>`:`<button class="btn pri" id="fin">${mode==='exam'?'Finish &amp; grade':'See summary'}</button>`}</div>`;
+  card.style.animation='none';card.offsetHeight;card.style.animation='';
+  updSide();
+}
+function pick(oi){
+  if(finished||!deck.length)return;
+  const d=deck[pos],q=Q[d.i];
+  if(answers[pos]&&mode!=='exam')return;
+  const ok=oi===q[3];
+  const looked=!!lookedUp[pos];
+  answers[pos]={pick:oi,ok,looked};
+  if(mode!=='exam'){record(d.i,ok);if(looked){store.mid[K(d.i)]=1;save()}}
+  render();
+}
+function record(i,ok){
+  const t=Q[i][0];const st=store.stat[t]||{a:0,c:0};st.a++;if(ok)st.c++;store.stat[t]=st;
+  if(ok){delete store.mid[K(i)]}else store.mid[K(i)]=1;
+  save();
+}
+function finish(){
+  if(mode==='exam'){for(const k in answers)record(deck[k].i,answers[k].ok);for(const k in lookedUp)store.mid[K(deck[k].i)]=1;save()}
+  finished=true;render();
+}
+function renderResult(){
+  const s=score(),n=deck.length,blank=n-s.ok-s.bad;
+  const grade=mode==='exam'?s.net*OUTOF/(SIM_N*RIGHT):null; // net points rescaled to the grade scale (identity when OUTOF = SIM_N*RIGHT)
+  const wrong=deck.map((d,k)=>({d,k,a:answers[k]})).filter(x=>!x.a||!x.a.ok);
+  $('#qcard').innerHTML=`<div class="result"><p class="kbd">${mode==='exam'?'Exam simulation result':'Session summary'}</p>
+  <div class="score">${grade!==null?grade.toFixed(2)+' / '+OUTOF:s.ok+' / '+n}</div>
+  <p>${s.ok} right · ${s.bad} wrong · ${blank} blank · net ${s.net.toFixed(2)} points</p>${Object.keys(lookedUp).length?`<p class="kbd">You opened the notes on ${Object.keys(lookedUp).length} question${Object.keys(lookedUp).length>1?'s':''}. They're saved to "Review my mistakes" so you can try them again from memory.</p>`:''}
+  <button class="btn pri" id="again">Start a new round</button></div>
+  ${wrong.length?`<h3>Review (${wrong.length})</h3><div class="rev">${wrong.map(x=>{const q=Q[x.d.i];return `<div class="${x.a?'w':'s'}"><b>${esc(q[1])}</b><br>${x.a?`Your answer: ${esc(q[2][x.a.pick])}<br>`:'Left blank<br>'}Correct: <b>${esc(q[2][q[3]])}</b><br><span class="kbd">${esc(q[4])}</span></div>`}).join('')}</div>`:''}`;
+  updSide();
+}
+$('#qcard').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o&&!o.disabled){pick(+o.dataset.o);return}
+  const id=e.target.closest('button')?.id;
+  if(id==='next'){pos++;render()}else if(id==='prev'){pos--;render()}else if(id==='skip'){delete answers[pos];if(pos<deck.length-1){pos++;render()}else finish()}else if(id==='fin')finish();else if(id==='again')build();else if(id==='notes')openNotes();
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#v-practice').classList.contains('on')||finished||!deck.length)return;
+  if(e.target.matches('input,textarea,select'))return;
+  if(document.body.classList.contains('ndr-on'))return;
+  if(e.key==='n'||e.key==='N'){e.preventDefault();openNotes();return}
+  const n='1234'.indexOf(e.key);
+  if(n>=0){const btn=document.querySelectorAll('#qcard .opt')[n];if(btn&&!btn.disabled)pick(+btn.dataset.o)}
+  else if(e.key==='Enter'&&answers[pos]!==undefined){if(pos<deck.length-1){pos++;render()}else finish()}
+  else if(e.key==='ArrowRight'&&pos<deck.length-1){pos++;render()}
+  else if(e.key==='ArrowLeft'&&pos>0){pos--;render()}
+});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));build()});
+function renderTopics(){
+  const counts={};Q.forEach(q=>counts[q[0]]=(counts[q[0]]||0)+1);
+  $('#topics').innerHTML=`<button data-t="all" class="${topicSel.size===Object.keys(TOP).length?'on':''}">All (${Q.length})</button>`+Object.keys(TOP).map(t=>`<button data-t="${t}" class="${topicSel.has(t)&&topicSel.size!==Object.keys(TOP).length?'on':''}">${esc(TOP[t])} (${counts[t]||0})</button>`).join('');
+}
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+  if(t==='all')topicSel=new Set(Object.keys(TOP));
+  else{if(topicSel.size===Object.keys(TOP).length)topicSel=new Set([t]);else{topicSel.has(t)?topicSel.delete(t):topicSel.add(t);if(!topicSel.size)topicSel=new Set(Object.keys(TOP))}}
+  renderTopics();if(mode!=='practice'){mode='practice';document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==='practice'))}build()});
+$('#reset').addEventListener('click',()=>{store={mid:{},stat:{}};save();updSide()});
+
+// ===== practical exercises =====
+const EX=[["commit", "Turn a messy afternoon into clean commits", "<p>You spent an afternoon on a web app. You fixed a typo in the README, fixed a bug where the login form accepted empty passwords, and added a <code>.env<\/code> file with your API key.<\/p><p>(a) Which of these should be committed, and in how many commits? (b) Write the commit message(s). (c) What should happen to the <code>.env<\/code> file, and how?<\/p>", "<p><b>(a)<\/b> Two commits: one for the README typo and one for the login bug. Each commit should hold one logical change, so stage the files separately (<code>git add README.md<\/code>, commit, then the login files). The <code>.env<\/code> file is not committed.<\/p><p><b>(b)<\/b> <code>docs: fix typo in README<\/code> and <code>fix: stop the login form accepting empty passwords<\/code>: they say what changed and why, in the imperative.<\/p><p><b>(c)<\/b> It holds a secret, so it must never be tracked: add <code>.env<\/code> to <code>.gitignore<\/code>. If it was staged, unstage it with <code>git restore --staged .env<\/code>.<\/p><p class=\"kbd\">Marking guide: split into logical commits 40% · clear messages 30% · .env kept out with .gitignore 30%.<\/p>"], ["branch", "Merge or rebase?", "<p>You worked on a branch <code>search<\/code> for three days. Meanwhile, two teammates pushed commits to <code>main<\/code>.<\/p><p>(a) What kind of merge happens if you merge <code>search<\/code> into <code>main<\/code> now, and why? (b) What would a rebase do instead? (c) When is a rebase a bad idea here?<\/p>", "<p><b>(a)<\/b> A merge commit: both branches have new commits since they split, so Git creates a commit with two parents. A fast-forward is only possible when one side hasn't moved.<\/p><p><b>(b)<\/b> It replays the commits of <code>search<\/code> on top of the latest <code>main<\/code>, giving a straight-line history. The commits are rewritten and get new hashes.<\/p><p><b>(c)<\/b> If <code>search<\/code> was already pushed and others pulled it: rebasing rewrites history they already have.<\/p><p class=\"kbd\">Marking guide: merge commit and why 40% · rebase explained 30% · shared-history risk 30%.<\/p>"], ["remote", "A rejected push", "<p>You run <code>git push<\/code> and get: <i>Updates were rejected because the remote contains work that you do not have locally.<\/i><\/p><p>(a) What does this mean? (b) Give the safe steps to fix it. (c) Why is <code>git push --force<\/code> the wrong fix?<\/p>", "<p><b>(a)<\/b> Someone pushed commits to the remote branch that you don't have. Your branch is behind (and ahead) of the remote at the same time.<\/p><p><b>(b)<\/b> <code>git pull<\/code> (fetch + merge), fix any conflicts, commit, then <code>git push<\/code> again.<\/p><p><b>(c)<\/b> A force-push makes the remote match your branch, overwriting the commits others pushed.<\/p><p class=\"kbd\">Marking guide: diagnosis 30% · correct steps 40% · force-push risk 30%.<\/p>"], ["conflict", "Resolve a conflict", "<p>You merge <code>feature<\/code> into <code>main<\/code> and Git reports a conflict in <code>app.js<\/code>.<\/p><p>(a) Why did it happen? (b) What will you see in <code>app.js<\/code>? (c) List the steps to finish the merge, and how to cancel it instead.<\/p>", "<p><b>(a)<\/b> Both branches changed the same lines of <code>app.js<\/code> differently, so Git can't choose.<\/p><p><b>(b)<\/b> Conflict markers: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;<\/code> your version, <code>=======<\/code>, their version, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<\/code>.<\/p><p><b>(c)<\/b> Edit the file to keep the right code, remove the markers, <code>git add app.js<\/code>, then <code>git commit<\/code>. To cancel: <code>git merge --abort<\/code>.<\/p><p class=\"kbd\">Marking guide: cause 25% · markers 25% · steps 35% · abort 15%.<\/p>"]];
+$('#exlist').innerHTML=EX.map((x,i)=>`<details class="ex"><summary>${i+1}. ${esc(x[1])}<small>${esc(TOP[x[0]]||x[0])}</small></summary><div class="exb">${x[2]}<details class="sol"><summary>Show solution</summary><div class="solb">${x[3]}</div></details></div></details>`).join('');
+
+// ===== tabs (hash routing) =====
+function route(){
+  const h=location.hash.slice(1);
+  const th=h==='theory'||h.startsWith('s-');
+  const nt=th?'theory':'practice';
+  if(nt!==curTab){tabPos[curTab]=window.scrollY;curTab=nt;if(!h.startsWith('s-'))requestAnimationFrame(()=>window.scrollTo(0,tabPos[nt]));updFab()}
+  $('#v-practice').classList.toggle('on',!th);$('#v-theory').classList.toggle('on',th);
+  $('#t-practice').setAttribute('aria-selected',String(!th));$('#t-theory').setAttribute('aria-selected',String(th));
+  if(h.startsWith('s-')){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+}
+window.addEventListener('hashchange',route);
+$('#scnote').textContent=SCORE_TXT;renderTopics();build();route();
+
+// ===== notes drawer =====
+const SECS=[...document.querySelectorAll('#v-theory section.th')].map(s=>({id:s.id.slice(2),title:s.querySelector('h2').textContent.replace(/^\d+\s*·\s*/,'')}));
+const EXT={};
+const STOP=new Set('which what when where while does from that this with into than then they them their there these those about after before between under over most more best main mainly true false defines define definition following statement describes called means used using uses your have has been being would could should because each every only also other another such like most kind type typical typically following correct example'.split(' '));
+$('#ndrT').innerHTML='<option value="all">All notes</option>'+SECS.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('');
+let marks=[],mi=-1,ndrLast=0;
+function fillNotes(t){
+  const b=$('#ndrB');b.innerHTML='';
+  const list=t==='all'?SECS:SECS.filter(s=>s.id===t);
+  list.forEach(s=>{const c=document.getElementById('s-'+s.id).cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));b.appendChild(c)});
+  b.scrollTop=0;
+}
+function search(term){
+  const b=$('#ndrB');
+  b.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));b.normalize();
+  marks=[];mi=-1;term=term.trim();
+  if(term.length<2){$('#ndrC').textContent='';return}
+  const re=new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('summary,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const s=n.nodeValue;re.lastIndex=0;if(!re.test(s))return;re.lastIndex=0;
+    const f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(s))){f.append(s.slice(last,m.index));const mk=document.createElement('mark');mk.textContent=m[0];f.append(mk);marks.push(mk);last=m.index+m[0].length}
+    f.append(s.slice(last));n.replaceWith(f)});
+  b.querySelectorAll('details').forEach(d=>{if(d.querySelector('mark'))d.open=true});
+  if(!marks.length&&$('#ndrT').value!=='all'){$('#ndrC').innerHTML='0 here · <a href="#" id="ndrAll">search all</a>';return}
+  $('#ndrC').textContent=marks.length?`${marks.length} match${marks.length>1?'es':''}`:'no match';
+  nextMark();
+}
+function nextMark(){
+  if(!marks.length)return;
+  if(mi>=0)marks[mi].classList.remove('cur');
+  mi=(mi+1)%marks.length;marks[mi].classList.add('cur');
+  marks[mi].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  $('#ndrC').textContent=`${mi+1} / ${marks.length}`;
+}
+function keywords(text){
+  const seen=new Set();
+  return text.replace(/[^\p{L}\p{N}\s\-]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w.toLowerCase())&&!/^\d+$/.test(w)).filter(w=>{const k=w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.length-a.length).slice(0,6);
+}
+function openNotes(topic,qtext){
+  ndrLast=window.scrollY;
+  let t=topic,qt=qtext;
+  if(!t&&deck.length&&!finished){const q=Q[deck[pos].i];t=q[0];qt=q[1];if(!answers[pos]||mode==='exam')lookedUp[pos]=true}
+  t=t||'all';
+  $('#ndrT').value=SECS.some(s=>s.id===t)?t:'all';
+  fillNotes($('#ndrT').value);
+  $('#ndrQ').style.display=qt?'':'none';$('#ndrQ').textContent=qt||'';
+  const hay=$('#ndrB').textContent.toLowerCase(),allHay=$('#v-theory').textContent.toLowerCase();
+  let kw=qt?keywords(qt).filter(w=>hay.includes(w.toLowerCase())):[];
+  if(qt&&kw.length<2)kw=kw.concat(keywords(qt).filter(w=>!kw.includes(w)&&allHay.includes(w.toLowerCase()))).slice(0,6);
+  $('#ndrK').innerHTML=kw.length?'Try a word from the question: '+kw.map(w=>`<button data-k="${esc(w)}">${esc(w)}</button>`).join(''):'';
+  $('#ndrS').value='';$('#ndrC').textContent='';
+  $('#ndr').classList.add('open');$('#ndr').setAttribute('aria-hidden','false');document.body.classList.add('ndr-on');
+  setTimeout(()=>{if(matchMedia('(min-width:901px)').matches)$('#ndrS').focus()},50);
+}
+function closeNotes(){
+  $('#ndr').classList.remove('open');$('#ndr').setAttribute('aria-hidden','true');document.body.classList.remove('ndr-on');
+  if(deck.length&&!finished&&$('#v-practice').classList.contains('on'))render();
+}
+$('#ndrX').addEventListener('click',closeNotes);
+$('#ndrT').addEventListener('change',()=>{fillNotes($('#ndrT').value);search($('#ndrS').value)});
+let st;$('#ndrS').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>search($('#ndrS').value),200)});
+$('#ndrS').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();marks.length?nextMark():search($('#ndrS').value)}});
+$('#ndrN').addEventListener('click',()=>marks.length?nextMark():search($('#ndrS').value));
+$('#ndrK').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#ndrS').value=b.dataset.k;search(b.dataset.k)});
+$('#ndrC').addEventListener('click',e=>{if(e.target.id==='ndrAll'){e.preventDefault();$('#ndrT').value='all';fillNotes('all');search($('#ndrS').value)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ndr-on'))closeNotes()});
+// practical exercises: a notes button inside each one
+document.querySelectorAll('#exlist details.ex').forEach((d,i)=>{const b=document.createElement('button');b.className='btn nbtn';b.style.marginTop='12px';b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Open the ${esc(TOP[EX[i][0]]||EX[i][0])} notes`;b.addEventListener('click',()=>openNotes(TOP[EX[i][0]]?EX[i][0]:'all',EX[i][1]));d.querySelector('.exb').insertBefore(b,d.querySelector('.sol'))});
+// floating button: Notes on the quiz tab, back to the question on the theory tab
+function updFab(){
+  const th=curTab==='theory';
+  if(th){$('#fabL').textContent=deck.length&&!finished?`Back to question ${pos+1}`:'Back to quizzes';$('#fab').style.display=''}
+  else{$('#fabL').textContent='Notes';$('#fab').style.display=''}
+}
+$('#fab').addEventListener('click',()=>{if(curTab==='theory')location.hash='practice';else openNotes()});
+updFab();
+}
+</script>
+</body>
+</html>
