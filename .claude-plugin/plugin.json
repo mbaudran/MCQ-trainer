@@ -1,0 +1,9 @@
+{
+  "name": "mcq-trainer",
+  "version": "1.0.0",
+  "description": "Turn a course's slides into an exam-prep page: MCQ practice and exam simulation with real scoring, open questions with model answers, and a theory cheatsheet. Fair options, reshuffled every round, every answer in the notes.",
+  "author": { "name": "mbaudran", "url": "https://github.com/mbaudran" },
+  "homepage": "https://github.com/mbaudran/MCQ-trainer",
+  "repository": "https://github.com/mbaudran/MCQ-trainer",
+  "keywords": ["exam", "quiz", "mcq", "study", "education", "cheatsheet"]
+}

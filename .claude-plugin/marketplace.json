@@ -1,0 +1,9 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "mcq-trainer",
+  "owner": { "name": "mbaudran", "url": "https://github.com/mbaudran" },
+  "description": "Exam-prep pages with MCQs, open questions and a cheatsheet, built from your course slides.",
+  "plugins": [
+    { "name": "mcq-trainer", "source": "./", "description": "Builds an exam-prep page (MCQ practice, exam simulation, open questions, cheatsheet) from a course's slides." }
+  ]
+}

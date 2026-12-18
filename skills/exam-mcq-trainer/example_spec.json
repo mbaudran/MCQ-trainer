@@ -1,0 +1,1291 @@
+{
+ "title": "Technoethics final exam prep",
+ "h1": "Final exam prep: 15–20 MCQ + 2–3 open questions",
+ "store": "teth_prep_v1",
+ "topics": {
+  "pers": "Personal vs Sensitive Data",
+  "anon": "Anonymity & Anonymisation",
+  "sec": "Data Security Measures",
+  "threats": "Cyber Threats (joker)"
+ },
+ "questions": [
+  {
+   "id": 101,
+   "t": "pers",
+   "q": "Which definition of personal data is correct?",
+   "o": [
+    "Information that states a person’s full legal name and home address",
+    "Information relating to an identified or identifiable living person",
+    "Information that a company stores in its own customer database",
+    "Information that a person has chosen to make public online"
+   ],
+   "a": 1,
+   "e": "Personal data is any information that relates to an identified or identifiable living individual. It does not need to contain a name: an IP address or a number plate can identify someone.",
+   "s": "Deck 3, slide 3"
+  },
+  {
+   "id": 102,
+   "t": "pers",
+   "q": "Which of the following is NOT considered personal data?",
+   "o": [
+    "The IP address of a website visitor",
+    "A car’s number plate",
+    "The email address info@company.com",
+    "The email address name.surname@company.com"
+   ],
+   "a": 2,
+   "e": "A generic company address like info@company.com does not identify a person. name.surname@company.com does, and IP addresses and number plates are listed as personal data.",
+   "s": "Deck 3, slides 4 & 7"
+  },
+  {
+   "id": 103,
+   "t": "pers",
+   "q": "Which of these examples IS personal data?",
+   "o": [
+    "A company registration number",
+    "Location data from a person’s mobile phone",
+    "Fully anonymised statistics per region",
+    "The total number of visitors to a website"
+   ],
+   "a": 1,
+   "e": "Location data from a mobile phone is in the course list of personal data. A company registration number and anonymised data are listed as NOT personal data.",
+   "s": "Deck 3, slides 4 & 7"
+  },
+  {
+   "id": 104,
+   "t": "pers",
+   "q": "Several pieces of information that are harmless on their own can, together, identify a specific person. How should they be classified?",
+   "o": [
+    "They are not personal data, because no single piece identifies anyone",
+    "They are personal data only if one piece is the person’s name",
+    "They are personal data, because together they identify someone",
+    "They become sensitive data automatically, whatever they reveal"
+   ],
+   "a": 2,
+   "e": "Different pieces of information which, collected together, can lead to the identification of a particular person also constitute personal data.",
+   "s": "Deck 3, slide 3"
+  },
+  {
+   "id": 105,
+   "t": "pers",
+   "q": "Your professor’s university email has the form name.surname@university.edu. Is it personal data?",
+   "o": [
+    "No, because it belongs to an institution, not to a person",
+    "Yes, because it identifies a specific individual",
+    "No, because work emails are never covered by data protection",
+    "Only if the professor also publishes it on social media"
+   ],
+   "a": 1,
+   "e": "The “BUT WHAT ABOUT THIS?” example on the slide: a name.surname address identifies a person, so it is personal data, even though it is an institutional address. Only generic addresses like info@ are not.",
+   "s": "Deck 3, slides 4 & 7"
+  },
+  {
+   "id": 106,
+   "t": "pers",
+   "q": "Which description fits sensitive data?",
+   "o": [
+    "Data stored without encryption on the company’s own servers",
+    "Data the company considers commercially confidential or secret",
+    "Data that, if revealed, could cause harm to the person",
+    "Data collected without asking for the person’s consent first"
+   ],
+   "a": 2,
+   "e": "Sensitive data includes personal data but has a wider scope: data that, if revealed, could cause harm or adverse consequences for the individual concerned (e.g. health records, trade union membership).",
+   "s": "Deck 3, slide 8"
+  },
+  {
+   "id": 107,
+   "t": "pers",
+   "q": "Which of these is a special category of sensitive personal data?",
+   "o": [
+    "Home address",
+    "Trade-union membership",
+    "Mobile phone number",
+    "Customer loyalty number"
+   ],
+   "a": 1,
+   "e": "Trade-union membership is in the list of sensitive data. Home address, telephone number and customer number are ordinary personal data.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 108,
+   "t": "pers",
+   "q": "Which of the following is NOT a special category of sensitive personal data?",
+   "o": [
+    "Political opinions",
+    "Religious or philosophical beliefs",
+    "Data concerning sexual orientation",
+    "A person’s telephone number"
+   ],
+   "a": 3,
+   "e": "A telephone number is personal data, but not sensitive. Political opinions, religious/philosophical beliefs and sexual orientation are all special categories.",
+   "s": "Deck 3, slides 4 & 9"
+  },
+  {
+   "id": 109,
+   "t": "pers",
+   "q": "Biometric data (fingerprints, face scans) counts as sensitive data when it is processed…",
+   "o": [
+    "solely to identify a human being",
+    "for marketing segmentation",
+    "only after it is stored in the cloud",
+    "only when shared with third parties"
+   ],
+   "a": 0,
+   "e": "The list says “genetic data, biometric data processed solely to identify a human being”.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 110,
+   "t": "pers",
+   "q": "What is the main legal consequence of data being classified as sensitive?",
+   "o": [
+    "It can never be collected under any circumstances",
+    "It is subject to specific processing conditions",
+    "It no longer falls under the GDPR",
+    "It must be published so people can check it"
+   ],
+   "a": 1,
+   "e": "Sensitive personal data is “subject to specific processing conditions”: it can be processed, but only under stricter rules.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 111,
+   "t": "pers",
+   "q": "A fitness app records its users’ heart rate and sleep problems. What type of data is this?",
+   "o": [
+    "Anonymous data, since it contains no names",
+    "Ordinary personal data, like an email address",
+    "Sensitive data, because it is health-related",
+    "Not personal data, because it is collected automatically"
+   ],
+   "a": 2,
+   "e": "Heart rate and sleep problems are health-related data, which is one of the sensitive categories.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 112,
+   "t": "pers",
+   "q": "An HR department writes each employee’s religion in their personnel file. This data is…",
+   "o": [
+    "sensitive, because it reveals religious beliefs",
+    "ordinary personal data, because it is used internally",
+    "not personal data, because HR needs it for work",
+    "anonymous, because only HR can see it"
+   ],
+   "a": 0,
+   "e": "Data revealing religious or philosophical beliefs is sensitive, whoever holds it and for whatever purpose.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 113,
+   "t": "pers",
+   "q": "A newsletter tool tags each subscriber with the political party they support. Which category does this tag fall into?",
+   "o": [
+    "Location data from the subscriber’s phone",
+    "Sensitive data (political opinions)",
+    "Pseudonymised marketing data",
+    "Ordinary non-personal marketing data"
+   ],
+   "a": 1,
+   "e": "Data revealing political opinions is a special category of sensitive data.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 114,
+   "t": "pers",
+   "q": "A hospital assigns each patient a symbol that uniquely identifies them. How should this symbol be classified?",
+   "o": [
+    "anonymised data, because it hides the patient’s name",
+    "not personal data, because it is only a code",
+    "personal data, because it identifies one person",
+    "public data, because hospitals are public institutions"
+   ],
+   "a": 2,
+   "e": "“Data held by a hospital or doctor, which could be a symbol that uniquely identifies a person” is explicitly listed as personal data.",
+   "s": "Deck 3, slide 4"
+  },
+  {
+   "id": 115,
+   "t": "pers",
+   "q": "Why do websites now ask you to accept cookies?",
+   "o": [
+    "Browsers cannot work without the user’s approval",
+    "The GDPR requires an opt-in before cookies are stored",
+    "Cookies are illegal in the European Union",
+    "Accepting cookies makes the website load faster"
+   ],
+   "a": 1,
+   "e": "Under the GDPR, website owners must get the user’s permission (opt-in) before cookies can be stored, giving users more control over their data. Non-compliance can lead to fines.",
+   "s": "Deck 3, slide 5"
+  },
+  {
+   "id": 116,
+   "t": "pers",
+   "q": "When did the GDPR become enforceable?",
+   "o": [
+    "January 2010",
+    "May 2016",
+    "May 2018",
+    "December 2020"
+   ],
+   "a": 2,
+   "e": "The GDPR became enforceable in May 2018.",
+   "s": "Deck 3, slide 5"
+  },
+  {
+   "id": 117,
+   "t": "pers",
+   "q": "Which statement about privacy and data protection is true?",
+   "o": [
+    "Both are recognised as universal human rights by the UN",
+    "Privacy is a human right; data protection is not yet one",
+    "Data protection is a human right; privacy is only a preference",
+    "Neither is mentioned in any international declaration"
+   ],
+   "a": 1,
+   "e": "“Privacy is recognised as a universal human right while data protection is not – at least not yet.”",
+   "s": "Deck 3, slide 10"
+  },
+  {
+   "id": 118,
+   "t": "pers",
+   "q": "Which article of the Universal Declaration of Human Rights enshrines the right to privacy?",
+   "o": [
+    "Article 7",
+    "Article 8",
+    "Article 12",
+    "Article 19"
+   ],
+   "a": 2,
+   "e": "Article 12 of the Universal Declaration of Human Rights. Article 8 is the European Convention of Human Rights and Article 7 the European Charter of Fundamental Rights.",
+   "s": "Deck 3, slide 10"
+  },
+  {
+   "id": 119,
+   "t": "pers",
+   "q": "What does the right to digital privacy mean?",
+   "o": [
+    "Users must never share any personal information online",
+    "Governments may freely monitor online platforms for security",
+    "People control who can access their personal data online",
+    "Companies own all the data generated on their platforms"
+   ],
+   "a": 2,
+   "e": "The right to digital privacy: individuals should be able to control who has access to their personal information in digital spaces (platforms, apps, digital communications).",
+   "s": "Deck 3, slide 11"
+  },
+  {
+   "id": 120,
+   "t": "pers",
+   "q": "The right to digital privacy protects against unauthorised data collection, misuse of information and surveillance by…",
+   "o": [
+    "governments and public bodies only",
+    "private companies and advertisers only",
+    "both governments and private organisations",
+    "foreign hackers and cybercriminals only"
+   ],
+   "a": 2,
+   "e": "It includes protection against surveillance by both government entities and private organisations.",
+   "s": "Deck 3, slide 11"
+  },
+  {
+   "id": 121,
+   "t": "pers",
+   "q": "Which list contains ONLY personal data?",
+   "o": [
+    "Full name, IP address, car number plate",
+    "Name, company registration number, IP address",
+    "info@company.com, IP address, number plate",
+    "Anonymised data, name, telephone number"
+   ],
+   "a": 0,
+   "e": "Name, IP address and number plate are all personal data. Each other list contains one item that is not personal data: a company registration number, info@company.com or anonymised data.",
+   "s": "Deck 3, slides 4 & 7"
+  },
+  {
+   "id": 122,
+   "t": "pers",
+   "q": "A dating app infers its users’ sexual orientation from their swipes. Which statement is correct?",
+   "o": [
+    "Inferred data is never personal data",
+    "It is sensitive data, so stricter rules apply",
+    "It is fine because users accepted the terms",
+    "It is ordinary personal data, like an email address"
+   ],
+   "a": 1,
+   "e": "Data concerning a person’s sex life or sexual orientation is sensitive, whether the person declared it or the app inferred it.",
+   "s": "Deck 3, slide 9"
+  },
+  {
+   "id": 201,
+   "t": "anon",
+   "q": "What is anonymity?",
+   "o": [
+    "Identity unknown or impossible to identify",
+    "Data encrypted with a secret key",
+    "A name replaced by a numeric code",
+    "An account deleted at the user’s request"
+   ],
+   "a": 0,
+   "e": "Anonymity is the state in which a person’s identity is unknown or cannot be identified.",
+   "s": "Deck 2, slide 7"
+  },
+  {
+   "id": 202,
+   "t": "anon",
+   "q": "Which statement captures the difference between anonymity and anonymised data?",
+   "o": [
+    "Anonymity is a legal status; anonymised data is always illegal",
+    "Anonymity is about a person; anonymisation is about data",
+    "Anonymity is temporary; anonymised data can always be reversed",
+    "They are two words for exactly the same underlying concept"
+   ],
+   "a": 1,
+   "e": "“Simple distinction: anonymity refers to the person; anonymized data refers to the information.”",
+   "s": "Deck 2, slide 7"
+  },
+  {
+   "id": 203,
+   "t": "anon",
+   "q": "What is anonymised data?",
+   "o": [
+    "Data whose identifiers are replaced by codes kept in a separate key",
+    "Data that is stored behind a firewall so outsiders cannot read it",
+    "Data stripped of identifiers so it can’t be linked to a person",
+    "Data that the person never agreed to share with the company"
+   ],
+   "a": 2,
+   "e": "Anonymised data is information modified or stripped of personal identifiers so it cannot be linked back to a specific individual. Codes plus a key would be pseudonymisation.",
+   "s": "Deck 2, slide 7"
+  },
+  {
+   "id": 204,
+   "t": "anon",
+   "q": "What is pseudonymisation?",
+   "o": [
+    "Identifiers are swapped for codes; a key can link them back",
+    "All identifiers are deleted forever, with no way back",
+    "Data is converted into ciphertext before it is transmitted",
+    "Realistic fake records are generated to train new staff"
+   ],
+   "a": 0,
+   "e": "Pseudonymisation: identifiers are replaced with codes, but a key can link them back, so it is still personal data.",
+   "s": "Deck 7, slide 71"
+  },
+  {
+   "id": 205,
+   "t": "anon",
+   "q": "Is pseudonymised data still personal data under the GDPR?",
+   "o": [
+    "No, because the names have been removed from it",
+    "Yes, because it can still be used to re-identify people",
+    "Only if the dataset also contains sensitive data",
+    "Only if it is transferred outside the European Union"
+   ],
+   "a": 1,
+   "e": "Personal data that is de-identified, encrypted or pseudonymised but can be used to re-identify a person remains personal data and falls within the GDPR.",
+   "s": "Deck 3, slide 3 · Deck 7, slide 71"
+  },
+  {
+   "id": 206,
+   "t": "anon",
+   "q": "Data that has been truly anonymised…",
+   "o": [
+    "is still personal data and fully covered by the GDPR",
+    "becomes sensitive data",
+    "is no longer considered personal data",
+    "can only be used by public institutions"
+   ],
+   "a": 2,
+   "e": "Data made anonymous so that the person is no longer identifiable is no longer considered personal data.",
+   "s": "Deck 3, slide 3"
+  },
+  {
+   "id": 207,
+   "t": "anon",
+   "q": "What condition must anonymisation meet for data to be truly anonymous?",
+   "o": [
+    "It must be irreversible",
+    "It must be approved by the user",
+    "It must use strong encryption",
+    "It must be repeated every year"
+   ],
+   "a": 0,
+   "e": "“For data to be truly anonymised, the anonymisation must be irreversible.”",
+   "s": "Deck 3, slide 3"
+  },
+  {
+   "id": 208,
+   "t": "anon",
+   "q": "In the Netflix Prize (2006), what did Netflix remove before releasing the ratings?",
+   "o": [
+    "Only the film titles",
+    "Names, zip codes and birthdates",
+    "The ratings themselves",
+    "Nothing: the data was published as it was"
+   ],
+   "a": 1,
+   "e": "Netflix removed names, zip codes and birthdates and reduced users to numeric IDs. Still, the users could be re-identified.",
+   "s": "Deck 7, slide 69"
+  },
+  {
+   "id": 209,
+   "t": "anon",
+   "q": "How did researchers re-identify users in the Netflix Prize data?",
+   "o": [
+    "They hacked into Netflix’s servers to get the names",
+    "They bought the key from a Netflix employee",
+    "They matched ratings with other public review sites",
+    "Netflix accidentally published the users’ full names"
+   ],
+   "a": 2,
+   "e": "Researchers matched the ratings with other public sources. This is why removing direct identifiers is not enough.",
+   "s": "Deck 7, slide 69"
+  },
+  {
+   "id": 210,
+   "t": "anon",
+   "q": "How long did it take researchers to re-identify many users in the Netflix Prize data?",
+   "o": [
+    "2 days",
+    "2 weeks",
+    "6 months",
+    "2 years"
+   ],
+   "a": 1,
+   "e": "About 2 weeks. The data had 100 M ratings from about 500 K users, and a user later sued for having her movie preferences exposed.",
+   "s": "Deck 7, slide 69"
+  },
+  {
+   "id": 211,
+   "t": "anon",
+   "q": "What is the main lesson of the Netflix Prize case?",
+   "o": [
+    "Film ratings count as a special category of sensitive data",
+    "Open data should never be shared with researchers",
+    "Removing names and IDs doesn’t make data anonymous",
+    "Pseudonymised data falls outside the scope of the GDPR"
+   ],
+   "a": 2,
+   "e": "De-identification alone does not protect people: other data sources can be combined to re-identify them. The course says the goal is to recognise why de-identification is not sufficient.",
+   "s": "Deck 7, slide 69 · Deck 2, slide 3"
+  },
+  {
+   "id": 212,
+   "t": "anon",
+   "q": "The NYC taxi data revealed drivers’ yearly earnings and where celebrities travelled. Which reuse risk does this illustrate?",
+   "o": [
+    "Misuse of the data",
+    "Ownership and rights",
+    "Quality and bias preservation",
+    "Recontextualization"
+   ],
+   "a": 0,
+   "e": "The NYC taxi case is the course’s example of data misuse: data reused for new purposes can cause unintended harm.",
+   "s": "Deck 7, slides 68 & 70"
+  },
+  {
+   "id": 213,
+   "t": "anon",
+   "q": "Which of the following is NOT a recognised risk of reusing data?",
+   "o": [
+    "Anonymization",
+    "Storage limitation",
+    "Recontextualization",
+    "Ownership and rights"
+   ],
+   "a": 1,
+   "e": "The five risks are anonymization, data misuse, quality and bias preservation, ownership and rights, and recontextualization. Storage limitation is a GDPR principle, not one of these risks.",
+   "s": "Deck 7, slide 68"
+  },
+  {
+   "id": 214,
+   "t": "anon",
+   "q": "Which process should you follow to anonymise data before opening it to the public?",
+   "o": [
+    "Encrypt it with a strong password and share the key",
+    "Replace names with codes and keep the key safe",
+    "Assess risk, classify variables, transform the data",
+    "Remove only the name column and publish the rest"
+   ],
+   "a": 2,
+   "e": "Anonymisation means assessing the risk, classifying variables and transforming the data so no one can be re-identified. Replacing names with codes and keeping a key is pseudonymisation.",
+   "s": "Deck 7, slide 71"
+  },
+  {
+   "id": 215,
+   "t": "anon",
+   "q": "A visitor browses your website without sharing any information. Later they sign up for your newsletter. What happened?",
+   "o": [
+    "Their data was anonymised by the site",
+    "They went from anonymous to known",
+    "Their data was pseudonymised",
+    "Nothing: they are still anonymous"
+   ],
+   "a": 1,
+   "e": "An individual’s anonymous status can change to known, meaning they become a legitimate contact.",
+   "s": "Deck 2, slide 5"
+  },
+  {
+   "id": 216,
+   "t": "anon",
+   "q": "A hospital replaces patients’ names with codes for a study and keeps the code-to-name table in a separate file. This is…",
+   "o": [
+    "anonymisation, so the GDPR no longer applies",
+    "pseudonymisation, so it is still personal data",
+    "encryption, so it is not personal data",
+    "data erasure, so the records are gone"
+   ],
+   "a": 1,
+   "e": "Codes plus a key that links back to the person is pseudonymisation, so the data is still personal data under the GDPR.",
+   "s": "Deck 7, slide 71 · Deck 3, slide 3"
+  },
+  {
+   "id": 217,
+   "t": "anon",
+   "q": "A company turns its customer list into “average age per city” and irreversibly deletes the original rows. The result is…",
+   "o": [
+    "pseudonymised data",
+    "sensitive data",
+    "anonymised data, no longer personal data",
+    "personal data, because it came from customers"
+   ],
+   "a": 2,
+   "e": "If no one can be identified and the process is irreversible, the data is anonymised and no longer personal data.",
+   "s": "Deck 3, slide 3"
+  },
+  {
+   "id": 218,
+   "t": "anon",
+   "q": "In marketing (Deck 2), data anonymisation is described as…",
+   "o": [
+    "a visitor refusing to give their personal information",
+    "deliberately removing a person’s identifiers so they can’t be traced",
+    "replacing real data with similar fake data for software tests",
+    "sharing customer data with partner companies under a contract"
+   ],
+   "a": 1,
+   "e": "Data anonymisation is the transformation of customers’ data: an identifier is deliberately removed (e.g. at the customer’s request), so the person can no longer be distinguished or traced.",
+   "s": "Deck 2, slide 5"
+  },
+  {
+   "id": 219,
+   "t": "anon",
+   "q": "Which statement correctly compares anonymity and anonymisation?",
+   "o": [
+    "Anonymity is done to data by a company; anonymisation is a choice",
+    "Anonymity: a person nobody knows; anonymisation: a process on data",
+    "Both terms mean the data has been encrypted and cannot be read",
+    "Both terms mean the data is still personal data under the GDPR"
+   ],
+   "a": 1,
+   "e": "Anonymity refers to the person (identity unknown). Anonymisation is the process of transforming data so it can’t be linked to anyone.",
+   "s": "Deck 2, slides 5 & 7"
+  },
+  {
+   "id": 301,
+   "t": "sec",
+   "q": "What is data security?",
+   "o": [
+    "The right to be left alone and free from any intrusion",
+    "Protecting data from theft, loss or unauthorised access",
+    "A systematic approach to meeting legal obligations",
+    "Making company data available to the public as open data"
+   ],
+   "a": 1,
+   "e": "Data security is the practice of protecting data from theft, loss or unauthorised access throughout its lifecycle. “Right to be left alone” is privacy; “meeting obligations” is compliance.",
+   "s": "Deck 2, slide 6"
+  },
+  {
+   "id": 302,
+   "t": "sec",
+   "q": "Which of these is NOT a reason given for why data security is important?",
+   "o": [
+    "Keeping intellectual property safe",
+    "Maintaining customer trust",
+    "Speeding up data analysis",
+    "Ensuring regulatory compliance"
+   ],
+   "a": 2,
+   "e": "Data security helps keep intellectual property safe, prevent financial losses, maintain customer trust and ensure compliance. Speed of analysis is not on the list.",
+   "s": "Deck 2, slide 6"
+  },
+  {
+   "id": 303,
+   "t": "sec",
+   "q": "How is privacy best defined, as opposed to security and compliance?",
+   "o": [
+    "Protecting data from intentional malicious attacks",
+    "Meeting obligations under laws and contracts",
+    "The right to be left alone, free from intrusion",
+    "Encrypting all personal data at rest and in transit"
+   ],
+   "a": 2,
+   "e": "Privacy is the right to be left alone. Security focuses on protecting data from impermissible access. Compliance ensures an institution meets its obligations.",
+   "s": "Deck 2, slide 4"
+  },
+  {
+   "id": 304,
+   "t": "sec",
+   "q": "What is a firewall?",
+   "o": [
+    "The first security layer between a network and the internet",
+    "A program that turns unreadable data back into readable text",
+    "A copy of the company’s data kept in another location",
+    "A process that verifies each user’s identity at login"
+   ],
+   "a": 0,
+   "e": "A firewall is the initial security layer: an intermediary between a personal or enterprise network and the public internet, keeping unauthorised sources out.",
+   "s": "Deck 5, slide 26"
+  },
+  {
+   "id": 305,
+   "t": "sec",
+   "q": "How does a firewall decide what traffic to block?",
+   "o": [
+    "It asks the user to approve every single new connection",
+    "It inspects incoming and outgoing packets using preset rules",
+    "It encrypts all network traffic so nothing can be read",
+    "It automatically deletes any file that arrives by email"
+   ],
+   "a": 1,
+   "e": "Firewalls use pre-configured rules to inspect all packets entering and exiting a network, stopping malware and unauthorised traffic.",
+   "s": "Deck 5, slide 26"
+  },
+  {
+   "id": 306,
+   "t": "sec",
+   "q": "What does authentication do?",
+   "o": [
+    "Decides which files a user may edit",
+    "Proves that users are who they claim to be",
+    "Hides data by replacing it with fake values",
+    "Keeps three copies of the data"
+   ],
+   "a": 1,
+   "e": "Authentication means users provide proof that they are who they claim to be (password/PIN, MFA, biometrics, behavioural scans).",
+   "s": "Deck 5, slide 27"
+  },
+  {
+   "id": 307,
+   "t": "sec",
+   "q": "What does authorization do?",
+   "o": [
+    "Proves the user’s identity with a password or PIN",
+    "Decides what a verified user is allowed to access",
+    "Translates readable plaintext into ciphertext",
+    "Inspects the packets entering the network"
+   ],
+   "a": 1,
+   "e": "Once identity is proven, authorization determines whether the user has the appropriate permissions to read, edit or write specific resources.",
+   "s": "Deck 5, slide 28"
+  },
+  {
+   "id": 308,
+   "t": "sec",
+   "q": "An employee logs in with a password and then a code sent to their phone. Which control is this?",
+   "o": [
+    "Multifactor authentication",
+    "Role-based access control",
+    "Attribute-based data masking",
+    "Air-gapped data vaulting"
+   ],
+   "a": 0,
+   "e": "Using more than one factor (password + phone code) is two-factor or multifactor authentication (MFA).",
+   "s": "Deck 5, slide 27"
+  },
+  {
+   "id": 309,
+   "t": "sec",
+   "q": "An intern can view the sales dashboard but cannot edit it. Which security process is at work?",
+   "o": [
+    "Authentication",
+    "Authorization",
+    "Encryption",
+    "Data erasure"
+   ],
+   "a": 1,
+   "e": "The intern is already logged in. What they may do (read but not edit) is decided by authorization, e.g. least privilege or role-based access.",
+   "s": "Deck 5, slide 28"
+  },
+  {
+   "id": 310,
+   "t": "sec",
+   "q": "Role-based access control (RBAC) answers which question?",
+   "o": [
+    "What is your role?",
+    "Under what conditions can you access?",
+    "Who are you?",
+    "Where is the backup stored?"
+   ],
+   "a": 0,
+   "e": "RBAC = “What is your role?”. ABAC (attribute-based) = “Under what conditions can you access?”.",
+   "s": "Deck 5, slide 28"
+  },
+  {
+   "id": 311,
+   "t": "sec",
+   "q": "Attribute-based access control (ABAC) answers which question?",
+   "o": [
+    "What is your role in the company?",
+    "Under what conditions can you access?",
+    "Can you prove your identity right now?",
+    "Is the requested data encrypted at rest?"
+   ],
+   "a": 1,
+   "e": "ABAC grants access based on conditions/attributes (time, location, device…). RBAC is based on the user’s role.",
+   "s": "Deck 5, slide 28"
+  },
+  {
+   "id": 312,
+   "t": "sec",
+   "q": "The principle of least privilege is an example of…",
+   "o": [
+    "authentication",
+    "authorization",
+    "data masking",
+    "data backup"
+   ],
+   "a": 1,
+   "e": "Least privilege, RBAC and ABAC are the course’s examples of authorization.",
+   "s": "Deck 5, slide 28"
+  },
+  {
+   "id": 313,
+   "t": "sec",
+   "q": "A fingerprint scan to unlock a work laptop is an example of…",
+   "o": [
+    "authentication",
+    "authorization",
+    "data masking",
+    "a firewall"
+   ],
+   "a": 0,
+   "e": "Biometric scans are listed as an example of authentication: they prove who you are.",
+   "s": "Deck 5, slide 27"
+  },
+  {
+   "id": 314,
+   "t": "sec",
+   "q": "When is step-up authentication required?",
+   "o": [
+    "Every single time the user opens the app",
+    "When a logged-in user tries a more restricted action",
+    "Whenever the company runs its nightly backup",
+    "When the firewall detects a virus on the network"
+   ],
+   "a": 1,
+   "e": "Step-up authentication may be required if a user attempts a more restricted action after successfully logging in.",
+   "s": "Deck 5, slide 27"
+  },
+  {
+   "id": 315,
+   "t": "sec",
+   "q": "What does data encryption do?",
+   "o": [
+    "Replaces real data with similar but completely fake data",
+    "Turns plaintext into ciphertext that only key holders can read",
+    "Overwrites stored data completely so it can’t be recovered",
+    "Saves several copies of the data in different locations"
+   ],
+   "a": 1,
+   "e": "Encryption translates plaintext into ciphertext using mathematical algorithms. Only parties with the decryption key can read it.",
+   "s": "Deck 5, slide 29"
+  },
+  {
+   "id": 316,
+   "t": "sec",
+   "q": "With WhatsApp’s end-to-end encryption, what does a hacker see if they intercept your message on the company’s servers?",
+   "o": [
+    "The original message, because servers decrypt it",
+    "Only scrambled, encrypted data it can’t read",
+    "The message, but without the sender’s name",
+    "Nothing, because messages skip the servers"
+   ],
+   "a": 1,
+   "e": "The message travels through the servers encrypted. A hacker, or even the company, sees only unreadable data. It is decrypted only on the recipient’s phone.",
+   "s": "Deck 5, slide 29"
+  },
+  {
+   "id": 317,
+   "t": "sec",
+   "q": "What is the key difference between data masking and encryption?",
+   "o": [
+    "Masking uses fake look-alike data; encryption encodes it with a key",
+    "Masking can be reversed with a key; encryption never can",
+    "Masking protects data in transit; encryption only data at rest",
+    "There is no real difference: the two terms are synonyms"
+   ],
+   "a": 0,
+   "e": "Unlike encryption, which encodes data with algorithms (reversible with a key), masking replaces legitimate data with similar but fake data.",
+   "s": "Deck 5, slide 30"
+  },
+  {
+   "id": 318,
+   "t": "sec",
+   "q": "A company needs realistic customer data to test new software, but without exposing real customers. Which measure fits best?",
+   "o": [
+    "Data masking",
+    "Data erasure",
+    "A firewall",
+    "Data vaulting"
+   ],
+   "a": 0,
+   "e": "Masked (fake but realistic) data can be used where real data isn’t needed, such as software testing or user training.",
+   "s": "Deck 5, slide 30"
+  },
+  {
+   "id": 319,
+   "t": "sec",
+   "q": "Which technique is an example of data masking?",
+   "o": [
+    "Pseudonymization",
+    "Overwriting",
+    "Role-based access",
+    "Two-factor authentication"
+   ],
+   "a": 0,
+   "e": "Pseudonymization is listed as an example of data masking.",
+   "s": "Deck 5, slide 30"
+  },
+  {
+   "id": 320,
+   "t": "sec",
+   "q": "What does the 3-2-1 backup strategy result in?",
+   "o": [
+    "A single copy of the data encrypted three different times",
+    "At least three saved copies of data in different locations",
+    "Three different passwords shared between two administrators",
+    "One backup made every 3 days and kept for 21 days"
+   ],
+   "a": 1,
+   "e": "The 3-2-1 strategy results in at least three saved copies of data in different locations.",
+   "s": "Deck 5, slide 31"
+  },
+  {
+   "id": 321,
+   "t": "sec",
+   "q": "What does data vaulting create?",
+   "o": [
+    "Air-gapped versions of backed-up data",
+    "Fake versions of real data for testing",
+    "Encrypted messages between two phones",
+    "Permanent deletion certificates"
+   ],
+   "a": 0,
+   "e": "Data vaulting is a backup protection that creates air-gapped (disconnected) versions of backed-up data.",
+   "s": "Deck 5, slide 31"
+  },
+  {
+   "id": 322,
+   "t": "sec",
+   "q": "After a ransomware attack encrypts its servers, which measure lets a company resume normal business fastest?",
+   "o": [
+    "Data backup and resilience",
+    "Data masking and pseudonymisation",
+    "Step-up multifactor authentication",
+    "Certified data erasure and wiping"
+   ],
+   "a": 0,
+   "e": "With backups in place, companies can resume normal business faster and with fewer hiccups after a breach or disaster.",
+   "s": "Deck 5, slide 31"
+  },
+  {
+   "id": 323,
+   "t": "sec",
+   "q": "What is data erasure?",
+   "o": [
+    "Hiding real data behind similar but fake values",
+    "Overwriting stored data so it can never be recovered",
+    "Moving old data to a cheaper storage location",
+    "Removing people’s names but keeping a key to them"
+   ],
+   "a": 1,
+   "e": "Data erasure (also called data destruction) completely overwrites stored data so it cannot be recovered.",
+   "s": "Deck 5, slide 32"
+  },
+  {
+   "id": 324,
+   "t": "sec",
+   "q": "Why must organisations be able to properly erase data under the GDPR?",
+   "o": [
+    "Because all personal data must be deleted after one year",
+    "Because customers can ask for their personal data to be erased",
+    "Because keeping backups is forbidden under the GDPR",
+    "Because erased data automatically becomes sensitive data"
+   ],
+   "a": 1,
+   "e": "Regulations such as the GDPR stipulate that customers can request the erasure of their personal data.",
+   "s": "Deck 5, slide 32"
+  },
+  {
+   "id": 325,
+   "t": "sec",
+   "q": "Which of these is NOT a method of data erasure?",
+   "o": [
+    "Data wiping",
+    "Overwriting",
+    "Physical destruction",
+    "Data vaulting"
+   ],
+   "a": 3,
+   "e": "Wiping, overwriting and physical destruction are types of erasure. Data vaulting is a backup protection.",
+   "s": "Deck 5, slides 31 & 32"
+  },
+  {
+   "id": 326,
+   "t": "sec",
+   "q": "Cybersecurity protects digital assets to guarantee which three properties?",
+   "o": [
+    "Speed, cost and quality",
+    "Confidentiality, integrity and availability",
+    "Consent, transparency and accountability",
+    "Authentication, authorization and auditing"
+   ],
+   "a": 1,
+   "e": "Cybersecurity aims to guarantee the confidentiality, integrity and availability (CIA) of digital assets.",
+   "s": "Deck 8, slide 10"
+  },
+  {
+   "id": 327,
+   "t": "sec",
+   "q": "Security controls are structured in three areas. Which are they?",
+   "o": [
+    "Governance, organisational and technical",
+    "Hardware, software and cloud services",
+    "Prevention, detection and punishment",
+    "Users, managers and external auditors"
+   ],
+   "a": 0,
+   "e": "Governance (committee, roles, policy, risk management), organisational (policies and procedures) and technical (security controls through technology and physical measures).",
+   "s": "Deck 8, slide 11"
+  },
+  {
+   "id": 401,
+   "t": "threats",
+   "q": "According to the WEF Global Cybersecurity Outlook 2026, what do 87% of leaders see as the fastest-growing cyber risk?",
+   "o": [
+    "Natural disasters",
+    "AI-related vulnerabilities",
+    "Physical theft of laptops",
+    "Printer security flaws"
+   ],
+   "a": 1,
+   "e": "87% of leaders see AI-related vulnerabilities as the fastest-growing cyber risk.",
+   "s": "Deck 5, slide 17"
+  },
+  {
+   "id": 402,
+   "t": "threats",
+   "q": "What is cyber resilience?",
+   "o": [
+    "Never being successfully attacked by anyone",
+    "Anticipating, responding to and recovering from attacks",
+    "Paying ransoms quickly so data is restored fast",
+    "Buying cyber insurance to cover every incident"
+   ],
+   "a": 1,
+   "e": "Cyber resilience is the ability to anticipate, respond to and recover from attacks. Modern cybersecurity is about keeping the organisation operational, not only preventing attacks.",
+   "s": "Deck 5, slides 17 & 24"
+  },
+  {
+   "id": 403,
+   "t": "threats",
+   "q": "According to the Verizon DBIR 2026, what share of breaches involve ransomware?",
+   "o": [
+    "12%",
+    "31%",
+    "48%",
+    "87%"
+   ],
+   "a": 2,
+   "e": "48% of breaches involve ransomware, and 31% begin with the exploitation of software vulnerabilities.",
+   "s": "Deck 5, slide 19"
+  },
+  {
+   "id": 404,
+   "t": "threats",
+   "q": "What does ransomware do?",
+   "o": [
+    "Floods a website with requests until it crashes",
+    "Locks or encrypts your data and demands payment",
+    "Watches users’ screens in order to show them ads",
+    "Replaces real data with similar but fake data"
+   ],
+   "a": 1,
+   "e": "Ransomware holds your data for ransom: it encrypts the information and demands a payment.",
+   "s": "Deck 5, slide 23 · Deck 8, slide 8"
+  },
+  {
+   "id": 405,
+   "t": "threats",
+   "q": "An employee receives an email “from Microsoft 365” asking them to renew their password, and types it into the link. Which attack vector is this?",
+   "o": [
+    "Credential theft through phishing",
+    "Supply-chain attack on a library",
+    "Distributed denial of service",
+    "Physical access to the office"
+   ],
+   "a": 0,
+   "e": "Theft or misuse of credentials via phishing and fake login portals. The attacker gets into the email account without exploiting any technical vulnerability.",
+   "s": "Deck 8, slide 8"
+  },
+  {
+   "id": 406,
+   "t": "threats",
+   "q": "Someone plugs in a USB stick found in the car park, and it installs malware. Which attack vector is this?",
+   "o": [
+    "Exploitation of software vulnerabilities",
+    "Physical access / removable media",
+    "Distributed denial of service (DDoS)",
+    "Credential theft through phishing"
+   ],
+   "a": 1,
+   "e": "Physical access or removable media: infected USBs, stolen or tampered equipment, access to technical areas.",
+   "s": "Deck 8, slide 9"
+  },
+  {
+   "id": 407,
+   "t": "threats",
+   "q": "A company adds an external library to its app. An attacker had tampered with that library, so the company ships malware without knowing. Which attack is this?",
+   "o": [
+    "Supply-chain attack",
+    "Spear-phishing campaign",
+    "DDoS attack via botnet",
+    "Vishing phone scam"
+   ],
+   "a": 0,
+   "e": "A supply-chain attack compromises a dependency or software update that the victim trusts.",
+   "s": "Deck 8, slide 9"
+  },
+  {
+   "id": 408,
+   "t": "threats",
+   "q": "An attacker uses a botnet to send thousands of simultaneous requests to a website until it goes down. Which property of the CIA triad does this attack hit?",
+   "o": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Authenticity"
+   ],
+   "a": 2,
+   "e": "A DoS/DDoS attack saturates the server so it is no longer available to users: it targets availability.",
+   "s": "Deck 8, slides 9 & 10"
+  },
+  {
+   "id": 409,
+   "t": "threats",
+   "q": "A vendor publishes a fix for a flaw in its web app, but the company never installs it, and attackers use the flaw. Which mitigation would have prevented this?",
+   "o": [
+    "Patch management and vulnerability scanning",
+    "Data masking and pseudonymisation of records",
+    "Anti-phishing filters and awareness training",
+    "Cloud backups following the 3-2-1 strategy"
+   ],
+   "a": 0,
+   "e": "Exploitation of unpatched software is mitigated by patch management and vulnerability scanning.",
+   "s": "Deck 8, slides 8 & 20"
+  },
+  {
+   "id": 410,
+   "t": "threats",
+   "q": "In the ransomware example, which mitigation matches “compromised credentials”?",
+   "o": [
+    "MFA, password policy and identity management",
+    "Pentesting and hardening of all exposed systems",
+    "Certified data erasure of the affected laptops",
+    "Anti-phishing filters on the corporate email"
+   ],
+   "a": 0,
+   "e": "Compromised credentials → MFA, password policy and identity management. Phishing emails → awareness and anti-phishing filters. Undetected vulnerabilities → pentesting and hardening.",
+   "s": "Deck 8, slide 20"
+  },
+  {
+   "id": 411,
+   "t": "threats",
+   "q": "How many people had their personal information exposed in the Equifax breach (2017)?",
+   "o": [
+    "40 million",
+    "147 million",
+    "500 thousand",
+    "Over 1 billion"
+   ],
+   "a": 1,
+   "e": "Equifax exposed 147 million people. 40 million was Target (2013), and over 1 billion accounts was Yahoo.",
+   "s": "Deck 5, slide 37"
+  },
+  {
+   "id": 412,
+   "t": "threats",
+   "q": "What was the main lesson of the WannaCry ransomware attack (2017)?",
+   "o": [
+    "Apply security patches and updates regularly",
+    "Always pay the ransom to recover data quickly",
+    "Firewalls are no longer useful against malware",
+    "Encryption itself is what causes ransomware"
+   ],
+   "a": 0,
+   "e": "Organisations that had not applied security patches and updates were vulnerable, which showed the need for regular updates.",
+   "s": "Deck 5, slide 37"
+  },
+  {
+   "id": 413,
+   "t": "threats",
+   "q": "Which of the following is NOT a NIS2 requirement?",
+   "o": [
+    "Cyber risk management",
+    "Incident reporting",
+    "Supply-chain security",
+    "Use of open-source code"
+   ],
+   "a": 3,
+   "e": "NIS2 covers cyber risk management, supply-chain security, business continuity, incident reporting and management responsibility.",
+   "s": "Deck 5, slide 22"
+  },
+  {
+   "id": 414,
+   "t": "threats",
+   "q": "An employee misconfigures a cloud folder and exposes customer files. In the threat classification, this is…",
+   "o": [
+    "an intentional attack",
+    "a failure or error",
+    "a natural disaster",
+    "an industrial disaster"
+   ],
+   "a": 1,
+   "e": "Threats are grouped as intentional attacks, failures/errors (user mistakes, configuration errors, information leaks) and disasters (natural or industrial).",
+   "s": "Deck 8, slide 7"
+  },
+  {
+   "id": 415,
+   "t": "threats",
+   "q": "What does “Shadow AI” refer to?",
+   "o": [
+    "AI used by attackers to break encryption",
+    "Employees using unauthorised AI tools",
+    "AI models that run without electricity",
+    "Deepfake videos of company executives"
+   ],
+   "a": 1,
+   "e": "Shadow AI is listed with employee mistakes and unauthorised AI tools as a current concern, because it can leak company data.",
+   "s": "Deck 5, slides 19 & 23"
+  },
+  {
+   "id": 416,
+   "t": "threats",
+   "q": "Target’s 2013 breach exposed the card data of 40 million customers. Which standard did it show the need to comply with?",
+   "o": [
+    "PCI DSS",
+    "ISO 9001",
+    "GDPR Article 12",
+    "NIS2"
+   ],
+   "a": 0,
+   "e": "The Target breach showed the necessity of complying with the Payment Card Industry Data Security Standard (PCI DSS).",
+   "s": "Deck 5, slide 37"
+  },
+  {
+   "id": 417,
+   "t": "threats",
+   "q": "What is vishing?",
+   "o": [
+    "Phishing done by voice, over the phone",
+    "A virus spread from one USB stick to another",
+    "A flood of requests sent from a botnet",
+    "Malware hidden inside a PDF invoice"
+   ],
+   "a": 0,
+   "e": "Vishing (voice phishing) is listed alongside phishing and leaked passwords as a way to steal credentials.",
+   "s": "Deck 8, slide 8"
+  },
+  {
+   "id": 418,
+   "t": "threats",
+   "q": "A user opens a PDF “invoice” that is really a malicious file. It encrypts the computer and demands payment. Which attack vector is this?",
+   "o": [
+    "Malware executed by the user",
+    "Denial of service",
+    "Supply-chain attack",
+    "Exploitation of an unpatched server"
+   ],
+   "a": 0,
+   "e": "Malware executed by the user (malicious attachments, links or macros), which here installs ransomware.",
+   "s": "Deck 8, slide 8"
+  }
+ ],
+ "course_tag": "Technoethics and Data Privacy · Dra. Elva Lizeth Ramos Monge",
+ "sub": "Three chosen topics plus a joker: Personal vs Sensitive Data, Anonymity &amp; Anonymisation, Data Security Measures, and Cyber Threats as the backup. Every question comes from the class decks, with the slide it comes from.",
+ "search_desc": "Study page for a Technoethics and Data Privacy final exam with two tabs: a multiple-choice quiz bank with topic filters, a 20-question exam simulation, a review-my-mistakes mode and an open-question bank with model answers, plus a theory cheatsheet on personal and sensitive data, anonymity, anonymisation and pseudonymisation, data security measures and cyber threats. Looks like a newspaper-style revision booklet with flashcard question cards.",
+ "search_hint": "pseudonymisation",
+ "sim_n": 20,
+ "right": 0.5,
+ "wrong": 0,
+ "outof": 10,
+ "side_note": "Scored here as +0.5 per right answer out of 10 for a 20-question simulation, with no penalty for wrong answers. The teacher has not confirmed the real marking: ask whether wrong answers subtract.",
+ "prac_title": "Open-question bank",
+ "prac_intro": "The exam has 2–3 open questions. Answer on paper first, then open the model answer and mark yourself with the guide. Use the course vocabulary (identifiable, special categories, pseudonymisation, authentication vs authorization…) and always give an example.",
+ "theory": {
+  "scope_html": "  <b>Exam format &amp; your topics</b>\n  <ul>\n   <li><b>15–20 multiple-choice questions</b> and <b>2–3 open questions</b>.</li>\n   <li><b>Topic 1 · Personal vs Sensitive Data</b>: Deck 3, slides 3–11.</li>\n   <li><b>Topic 2 · Anonymity, Anonymisation &amp; Pseudonymisation</b>: Deck 7, slides 68–71 · Deck 2, slides 5 &amp; 7 · Deck 3, slide 3.</li>\n   <li><b>Topic 3 · Data Security Measures</b>: Deck 5, slides 25–32 · Deck 2, slides 4 &amp; 6 · Deck 8, slides 10–11.</li>\n   <li><b>Joker · Cyber Threats</b>: Deck 5, slides 15–24 &amp; 37 · Deck 8, slides 7–9 &amp; 18–20 (in Spanish).</li>\n  </ul>",
+  "sections": [
+   {
+    "key": "pers",
+    "title": "Personal vs Sensitive Data",
+    "html": "  <div class=\"cols\">\n   <div>\n    <p><b>Personal data:</b> any information that relates to an <b>identified or identifiable living individual</b>. Pieces that are harmless alone but identify someone <b>together</b> are also personal data.</p>\n    <table class=\"stack\"><thead><tr><th>Personal data</th><th>NOT personal data</th></tr></thead><tbody>\n     <tr><td>Name and surname</td><td>Company registration number</td></tr>\n     <tr><td>Home address</td><td>info@company.com</td></tr>\n     <tr><td>name.surname@company.com</td><td>Anonymised data</td></tr>\n     <tr><td>ID card number, IP address</td><td></td></tr>\n     <tr><td>Location data from a phone</td><td></td></tr>\n     <tr><td>Number plate, customer number, phone, credit card</td><td></td></tr>\n     <tr><td>A hospital symbol that uniquely identifies a patient</td><td></td></tr>\n    </tbody></table>\n    <div class=\"trap\"><b>Trap:</b> a professor’s name.surname@university email IS personal data (it identifies a person). Only generic addresses like info@ are not.</div>\n    <p><b>Cookies:</b> under the <b>GDPR</b> (enforceable <b>May 2018</b>) websites need an <b>opt-in</b> before storing cookies. Non-compliance can lead to fines.</p>\n   </div>\n   <div>\n    <p><b>Sensitive data:</b> personal data that, <b>if revealed, could cause harm</b> or adverse consequences to the person. It is <b>subject to specific processing conditions</b> (stricter rules).</p>\n    <p><b>Special categories (GDPR):</b></p>\n    <ul class=\"tight\">\n     <li>Racial or ethnic origin</li>\n     <li>Political opinions</li>\n     <li>Religious or philosophical beliefs</li>\n     <li>Trade-union membership</li>\n     <li>Genetic data, and biometric data processed <b>solely to identify</b> a person</li>\n     <li>Health-related data</li>\n     <li>Sex life or sexual orientation</li>\n    </ul>\n    <div class=\"flow\"><span>Data</span><i>→</i><span>Identifies someone?</span><i>→</i><span>Personal</span><i>→</i><span>Special category?</span><i>→</i><span>Sensitive</span></div>\n    <p><b>Privacy is a human right; data protection is not (yet).</b> Universal Declaration of Human Rights <b>Article 12</b> · European Convention of Human Rights <b>Art. 8</b> · EU Charter of Fundamental Rights <b>Art. 7</b>.</p>\n    <p><b>Right to digital privacy:</b> control who accesses your personal information in digital spaces. It protects against unauthorised collection, misuse and surveillance by <b>governments and private organisations</b>.</p>\n   </div>\n  </div>"
+   },
+   {
+    "key": "anon",
+    "title": "Anonymity & Anonymisation",
+    "html": "  <div class=\"cols\">\n   <div>\n    <table class=\"stack\"><thead><tr><th>Concept</th><th>Meaning</th><th>Still personal data?</th></tr></thead><tbody>\n     <tr><td><b>Anonymity</b></td><td>A <b>person</b> whose identity is unknown or cannot be identified</td><td>(it describes a person, not data)</td></tr>\n     <tr><td><b>Anonymisation</b></td><td>Data stripped of identifiers so it can’t be linked back to anyone, <b>irreversibly</b></td><td><b>No</b>: outside the GDPR</td></tr>\n     <tr><td><b>Pseudonymisation</b></td><td>Identifiers replaced by <b>codes</b>; a <b>key</b> can link them back</td><td><b>Yes</b>: still in the GDPR</td></tr>\n    </tbody></table>\n    <div class=\"trap\"><b>Simple distinction (Deck 2):</b> anonymity refers to the <i>person</i>; anonymised data refers to the <i>information</i>.</div>\n    <p>An anonymous website visitor can become <b>known</b> (e.g. by signing up to the newsletter).</p>\n    <p>De-identified, encrypted or pseudonymised data that can re-identify someone <b>remains personal data</b>. For true anonymisation, the process must be <b>irreversible</b>.</p>\n    <p><b>How to anonymise before opening data:</b> assess the risk → classify the variables → transform the data so no one can be re-identified.</p>\n   </div>\n   <div>\n    <p><b>Netflix Prize (2006):</b> <b>100 M</b> ratings, <b>~500 K</b> users reduced to numeric IDs; names, zip codes and birthdates removed. Researchers matched ratings with <b>other public sources</b> and re-identified many users in <b>2 weeks</b>. A user sued. Lesson: <b>de-identification is not enough</b>.</p>\n    <p><b>NYC taxi data:</b> revealed drivers’ yearly earnings, celebrities’ trips and tips, and who visited gentlemen’s clubs. Example of <b>data misuse</b>.</p>\n    <p><b>Five risks when reusing data:</b></p>\n    <ul class=\"tight\">\n     <li><b>Anonymization:</b> opened data must not identify anyone</li>\n     <li><b>Data misuse:</b> new purposes can cause unintended harm</li>\n     <li><b>Quality &amp; bias preservation:</b> reused data inherits the original flaws</li>\n     <li><b>Ownership &amp; rights:</b> who owns it, who gets the credit (check the licence)</li>\n     <li><b>Recontextualization:</b> in a new context, data can change meaning</li>\n    </ul>\n   </div>\n  </div>"
+   },
+   {
+    "key": "sec",
+    "title": "Data Security Measures",
+    "html": "  <div class=\"cols\">\n   <div>\n    <table><thead><tr><th>Concept</th><th>Definition (Deck 2)</th></tr></thead><tbody>\n     <tr><td><b>Compliance</b></td><td>Systematic approach to meeting obligations under laws, regulations, standards, contracts and policies</td></tr>\n     <tr><td><b>Privacy</b></td><td>The right to be left alone; freedom from interference or intrusion</td></tr>\n     <tr><td><b>Security</b></td><td>Protecting data from impermissible access, including malicious attacks</td></tr>\n    </tbody></table>\n    <p><b>Data security:</b> protecting data from <b>theft, loss or unauthorised access</b> throughout its lifecycle. Why: protects intellectual property, prevents financial losses, maintains customer trust, ensures compliance.</p>\n    <p><b>CIA triad:</b> cybersecurity guarantees the <b>Confidentiality, Integrity and Availability</b> of digital assets. Controls fall into three areas: <b>governance</b>, <b>organisational</b> and <b>technical</b>.</p>\n    <table class=\"stack\"><thead><tr><th></th><th>Authentication</th><th>Authorization</th></tr></thead><tbody>\n     <tr><td>Question</td><td>Who are you? (proves users are who they claim to be)</td><td>What can you do? (decides what a verified user may access)</td></tr>\n     <tr><td>Examples</td><td>Password/PIN, MFA, biometrics, behavioural scans, step-up (asked again when a logged-in user tries a more restricted action)</td><td>Least privilege, RBAC (“what is your role?”), ABAC (“under what conditions?”)</td></tr>\n    </tbody></table>\n   </div>\n   <div>\n    <table class=\"stack\"><thead><tr><th>Measure</th><th>What it does</th><th>Key detail</th></tr></thead><tbody>\n     <tr><td><b>1 · Firewall</b></td><td>First security layer between the network and the internet</td><td>Pre-configured rules inspect incoming and outgoing packets</td></tr>\n     <tr><td><b>2 · Authentication &amp; authorization</b></td><td>Only appropriate users access data</td><td>Identity first, then permissions</td></tr>\n     <tr><td><b>3 · Encryption</b></td><td>Plaintext → ciphertext only key holders can read</td><td>Reversible with the key (WhatsApp end-to-end)</td></tr>\n     <tr><td><b>4 · Data masking</b></td><td>Replaces real data with similar fake data</td><td>For testing/training; e.g. pseudonymization</td></tr>\n     <tr><td><b>6 · Backup &amp; resilience</b></td><td>Multiple copies to recover fast</td><td>3-2-1 = at least 3 copies in different places; vaulting = air-gapped</td></tr>\n     <tr><td><b>7 · Data erasure</b></td><td>Overwrites data so it can’t be recovered</td><td>Wiping, overwriting, physical destruction; GDPR erasure requests</td></tr>\n    </tbody></table>\n    <div class=\"trap\"><b>Traps:</b> encryption is reversible with a key, masking uses fake data. A fingerprint is <i>authentication</i>; read-only access is <i>authorization</i>. Data vaulting is a backup protection, not erasure.</div>\n   </div>\n  </div>"
+   },
+   {
+    "key": "threats",
+    "title": "Cyber Threats (joker)",
+    "html": "  <div class=\"cols\">\n   <div>\n    <p><b>Trends 2026</b></p>\n    <ul class=\"tight\">\n     <li><b>WEF Global Cybersecurity Outlook:</b> AI, geopolitics and cyber inequality drive change; <b>87%</b> of leaders see AI-related vulnerabilities as the fastest-growing risk. Cybersecurity is a business issue. Focus on <b>cyber resilience</b>: anticipate, respond, recover.</li>\n     <li><b>Verizon DBIR:</b> <b>31%</b> of breaches start by exploiting software vulnerabilities; <b>48%</b> involve ransomware (malware that locks or encrypts your data and demands payment). GenAI boosts phishing and fraud. Concerns: unpatched software, stolen identities, social engineering, ransomware, <b>Shadow AI</b> (unauthorised AI tools).</li>\n     <li><b>NIS2:</b> risk management, supply-chain security, business continuity, incident reporting, management responsibility. <b>Cyber Resilience Act:</b> security built into digital products.</li>\n    </ul>\n    <p><b>Threat types (Deck 8):</b> intentional attacks (impersonation, malware…) · failures/errors (user or configuration mistakes, leaks) · disasters (natural or industrial).</p>\n    <p><b>Cases:</b> Equifax 2017, <b>147 million</b> people · Target 2013, <b>40 M</b> cards (PCI DSS) · WannaCry 2017 (unpatched systems) · Yahoo, 1 B+ accounts · Cambridge Analytica 2018.</p>\n   </div>\n   <div>\n    <table class=\"stack\"><thead><tr><th>Attack vector</th><th>Example</th><th>Mitigation</th></tr></thead><tbody>\n     <tr><td><b>Credential theft</b> (phishing, vishing = phishing by voice over the phone, leaked passwords)</td><td>Fake Microsoft 365 renewal email</td><td>MFA, password policy, awareness, anti-phishing filters</td></tr>\n     <tr><td><b>Malware run by the user</b></td><td>PDF “invoice” installs ransomware</td><td>Awareness, filters, backups</td></tr>\n     <tr><td><b>Exploited vulnerabilities</b></td><td>Patch released but not installed</td><td>Patch management, vulnerability scans, pentest, hardening</td></tr>\n     <tr><td><b>Physical / removable media</b></td><td>USB found in the car park</td><td>Physical controls, device policy</td></tr>\n     <tr><td><b>Supply chain</b></td><td>Tampered PDF library</td><td>Vet dependencies and updates</td></tr>\n     <tr><td><b>DoS / DDoS</b></td><td>Botnet floods a website</td><td>Hits <b>availability</b></td></tr>\n    </tbody></table>\n    <p><b>Ransomware:</b> encrypts or holds your data for ransom and stops the business. Backups are what let you recover.</p>\n   </div>\n  </div>"
+   }
+  ]
+ },
+ "open": [
+  {
+   "t": "pers",
+   "title": "Classify the data of an online pharmacy",
+   "prompt": "<p>An online pharmacy stores, for each customer: name, email (name.surname@gmail.com), home address, IP address, list of medicines bought, whether they belong to a trade union (for a discount), and the pharmacy’s own company registration number on each invoice.</p><p>(a) Classify each item as personal, sensitive or not personal data. (b) Explain the difference between personal and sensitive data. (c) What does it change for the pharmacy that some data is sensitive?</p>",
+   "solution": "<p><b>(a)</b> Personal: name, email, home address, IP address. Sensitive: the medicines bought (health-related data) and trade-union membership. Not personal: the company registration number.</p><p><b>(b)</b> Personal data is any information relating to an identified or identifiable living person. Sensitive data is personal data that, if revealed, could cause harm or adverse consequences (the GDPR special categories: health, union membership, religion, political opinions, ethnic origin, genetic/biometric data, sex life/orientation).</p><p><b>(c)</b> Sensitive data is subject to specific, stricter processing conditions. The pharmacy needs a stronger justification and stronger protection (e.g. encryption, restricted access), and a leak would harm customers more.</p><p class=\"kbd\">Marking guide: classification 40% · definitions 40% · consequence 20%.</p>"
+  },
+  {
+   "t": "pers",
+   "title": "Privacy as a human right in the digital age",
+   "prompt": "<p>Explain why privacy is considered a fundamental human right, where it is recognised, and what the “right to digital privacy” adds. Give one example of a company practice that could violate it.</p>",
+   "solution": "<p>Privacy is a universal human right (while data protection is not, at least not yet). It is recognised in the Universal Declaration of Human Rights (Art. 12), the European Convention of Human Rights (Art. 8) and the EU Charter of Fundamental Rights (Art. 7).</p><p>The right to digital privacy means individuals can control who accesses their personal information in digital spaces (platforms, apps, communications). It protects against unauthorised collection, misuse and surveillance by both governments and private organisations.</p><p>Example: an app that tracks users’ location in the background without consent and sells it to advertisers.</p><p class=\"kbd\">Marking guide: human right + sources 40% · digital privacy definition 40% · relevant example 20%.</p>"
+  },
+  {
+   "t": "anon",
+   "title": "Releasing a hospital dataset for research",
+   "prompt": "<p>A hospital wants to share patient data with a university. Option A: replace names with codes and keep the code table internally. Option B: aggregate and transform the data irreversibly so no patient can be identified.</p><p>(a) Name each technique and say whether the result is still personal data. (b) Use the Netflix Prize to explain why just removing names is risky. (c) Which option would you recommend and why?</p>",
+   "solution": "<p><b>(a)</b> Option A is <b>pseudonymisation</b>: identifiers become codes but a key links them back, so it is still personal data (and health data, so sensitive). Option B is <b>anonymisation</b>: if irreversible, it is no longer personal data and falls outside the GDPR.</p><p><b>(b)</b> Netflix removed names, zip codes and birthdates from 100 M ratings (~500 K users), but researchers matched the ratings with other public sources and re-identified many users in 2 weeks. Removing direct identifiers does not stop re-identification by combining datasets.</p><p><b>(c)</b> Option B if the research doesn’t need individual records: assess the risk, classify the variables and transform the data. If individual records are needed, use A with strict access, a contract and protection of the key.</p><p class=\"kbd\">Marking guide: correct terms + personal-data status 40% · Netflix case 30% · justified recommendation 30%.</p>"
+  },
+  {
+   "t": "anon",
+   "title": "Anonymity vs anonymised data in marketing",
+   "prompt": "<p>A marketing team says: “Our website visitors are anonymous, so our customer database is anonymised too.” Explain why this is wrong using the difference between anonymity and anonymised data, and describe one risk when the team reuses data for a new purpose.</p>",
+   "solution": "<p>Anonymity refers to the <b>person</b>: a visitor whose identity is unknown (no name, email or location collected). That status can change when the visitor signs up and becomes a known contact. Anonymised data refers to the <b>information</b>: data deliberately stripped of identifiers so it can’t be linked back to anyone, irreversibly. A customer database with names and emails is personal data, whatever the visitors were before.</p><p>Reuse risk: <b>data misuse</b> (NYC taxi data revealed drivers’ earnings and celebrities’ trips) or <b>recontextualization</b> (data moved to a new context can change meaning).</p><p class=\"kbd\">Marking guide: anonymity vs anonymised distinction 60% · reuse risk with example 40%.</p>"
+  },
+  {
+   "t": "sec",
+   "title": "Design the data protection of an e-commerce company",
+   "prompt": "<p>A small e-commerce company stores customer names, addresses and card data. Propose a set of data security measures from the course. For each one, say what it protects against. Include the difference between authentication and authorization and between encryption and masking.</p>",
+   "solution": "<p><b>Firewall:</b> first layer between the network and the internet; blocks unauthorised traffic with pre-configured rules.</p><p><b>Authentication</b> (who you are: passwords + MFA for staff) <b>and authorization</b> (what you can do: least privilege, e.g. support sees addresses but not full card numbers; RBAC by role).</p><p><b>Encryption:</b> card data stored and transmitted as ciphertext; only key holders can read it. Reversible with the key.</p><p><b>Masking:</b> fake but realistic data for testing and training, so developers never see real customers. Not reversible.</p><p><b>Backups (3-2-1, vaulting):</b> at least three copies in different places, one air-gapped, to recover from ransomware.</p><p><b>Erasure:</b> overwrite data when it is no longer needed or when a customer requests deletion under the GDPR.</p><p class=\"kbd\">Marking guide: ≥4 measures well explained 50% · authentication vs authorization 25% · encryption vs masking 25%.</p>"
+  },
+  {
+   "t": "threats",
+   "title": "A phishing email leads to ransomware",
+   "prompt": "<p>An employee clicks on a fake “Microsoft 365 password renewal” email and enters their credentials. Two days later the company’s files are encrypted and a ransom note appears.</p><p>(a) Which attack vectors are involved? (b) What are the consequences for the company and its customers? (c) Which measures would have prevented or limited it? Is this a technology problem, a human problem or both?</p>",
+   "solution": "<p><b>(a)</b> Credential theft through phishing (no technical vulnerability exploited), followed by ransomware: the data is encrypted and held for ransom.</p><p><b>(b)</b> Business interruption, financial loss, possible data leak (privacy violation, GDPR fines), reputational damage and loss of customer trust. Customers’ personal data may be exposed.</p><p><b>(c)</b> Prevention: MFA and password policy (stolen password alone is not enough), awareness training, anti-phishing filters. Limiting the damage: least-privilege authorization, backups (3-2-1, air-gapped vaulting) to restore without paying, patch management. It is <b>both</b>: a human mistake opened the door, and technical controls decide how far the attacker gets.</p><p class=\"kbd\">Marking guide: vectors 25% · consequences 25% · measures matched to each step 35% · human/tech justification 15%.</p>"
+  }
+ ]
+}
